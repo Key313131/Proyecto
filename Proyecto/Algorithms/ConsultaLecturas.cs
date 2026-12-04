@@ -3,13 +3,6 @@ using System.Diagnostics;
 
 namespace Proyecto.Algorithms
 {
-    public enum CriterioOrden
-    {
-        Fecha,
-        Valor,
-        Sensor
-    }
-
     // Lo que el usuario eligió en la pantalla de consultas.
     internal class FiltroConsulta
     {

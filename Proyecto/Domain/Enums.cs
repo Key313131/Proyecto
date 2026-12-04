@@ -18,4 +18,11 @@
         Huerta
     }
 
+    public enum CriterioOrden
+    {
+        Fecha,
+        Valor,
+        Sensor
+    }
+
 }

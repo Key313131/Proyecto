@@ -2,17 +2,9 @@
 
 namespace Proyecto.Algorithms
 {
-    // Algoritmos de búsqueda propios. La binaria cuenta cuántas comparaciones hizo
-    // (parámetro out); las pruebas la comparan con una búsqueda lineal, O(n) frente a O(log n).
-    internal static class Busqueda
+    public static class Busqueda
     {
-        // Búsqueda binaria: SOLO sirve si los datos están ordenados.
-        // Mira el del medio: si es el buscado, termina; si es menor, el buscado está a la
-        // derecha; si es mayor, está a la izquierda. Cada vez descarta la mitad.
-        // O(log n): con 1 000 000 de datos bastan unas 20 comparaciones.
-        //
-        // "compararConBuscado" recibe un elemento y dice si es menor (negativo), igual (0)
-        // o mayor (positivo) que lo que se busca.
+
         public static int Binaria<T>(T[] ordenado, Func<T, int> compararConBuscado, out int comparaciones)
         {
             comparaciones = 0;
@@ -31,44 +23,36 @@ namespace Proyecto.Algorithms
                 }
                 if (resultado < 0)
                 {
-                    inicio = medio + 1;     // el del medio es menor: buscar a la derecha
+                    inicio = medio + 1;     
                 }
                 else
                 {
-                    fin = medio - 1;        // el del medio es mayor: buscar a la izquierda
+                    fin = medio - 1;        
                 }
             }
             return -1;
         }
 
-        // Variante de la binaria: primera posición donde la condición se vuelve verdadera.
-        // La condición debe ser "monótona" sobre los datos ordenados, es decir:
-        //   falso, falso, ..., falso, verdadero, verdadero, ..., verdadero
-        // Ejemplo: "FechaHora >= desde" sobre lecturas ordenadas por fecha.
-        // Si ninguno cumple, devuelve ordenado.Length. O(log n).
-        public static int PrimeroQueCumple<T>(T[] ordenado, Predicate<T> condicion)
+        public static int PrimeroQueCumple<T>(T[] ordenado, Predicate<T> condicion )
         {
             int inicio = 0;
-            int fin = ordenado.Length;      // "fin" es una posición que sí cumple (o el final)
+            int fin = ordenado.Length;     
 
             while (inicio < fin)
             {
                 int medio = inicio + (fin - inicio) / 2;
                 if (condicion(ordenado[medio]))
                 {
-                    fin = medio;            // cumple: la respuesta es medio o algo a su izquierda
+                    fin = medio;            
                 }
                 else
                 {
-                    inicio = medio + 1;     // no cumple: la respuesta está a la derecha
+                    inicio = medio + 1;    
                 }
             }
             return inicio;
         }
 
-        // Filtro lineal entre las posiciones [inicio, fin): guarda los que cumplen.
-        // O(k), con k = fin - inicio. Se usa nuestra Lista porque no se sabe cuántos
-        // van a cumplir; al final se pasa a un arreglo para poder ordenarlo.
         public static T[] Filtrar<T>(T[] datos, int inicio, int fin, Predicate<T> condicion) where T : class
         {
             Lista<T> encontrados = new Lista<T>();
@@ -79,11 +63,10 @@ namespace Proyecto.Algorithms
                     encontrados.Add(datos[i]);
                 }
             }
-            return AArreglo(encontrados);
+            return Arreglo(encontrados);
         }
 
-        // Copia la Lista a un arreglo recorriéndola una sola vez. O(n).
-        public static T[] AArreglo<T>(Lista<T> lista) where T : class
+        public static T[] Arreglo<T>(Lista<T> lista) where T : class
         {
             T[] arreglo = new T[lista.Count];
             int i = 0;
