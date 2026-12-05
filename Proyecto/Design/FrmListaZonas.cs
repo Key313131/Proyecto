@@ -2,7 +2,6 @@
 
 namespace Proyecto.Design
 {
-    // Listado de solo lectura de todas las zonas, activas e inactivas.
     public partial class FrmListaZonas : Form
     {
         public FrmListaZonas()

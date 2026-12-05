@@ -5,10 +5,6 @@ using Proyecto.Servicios;
 
 namespace Proyecto
 {
-    // Ventana de inicio de sesión.
-    //
-    // La primera vez que se abre el programa no hay usuarios: la misma ventana sirve para
-    // crear la cuenta del administrador. Desde ahí, pide usuario y contraseña para entrar.
     public partial class Sesion : Form
     {
         private readonly ServicioUsuarios? _usuarios;
@@ -24,7 +20,6 @@ namespace Proyecto
             }
             catch (Exception ex) when (ex is DatosCorruptosException or IOException or UnauthorizedAccessException)
             {
-                // Sin el archivo de usuarios no se puede entrar; se avisa y se bloquea el botón.
                 btnIngresar.Enabled = false;
                 Shown += (s, a) => UiHelper.Error($"No se pudo leer el archivo de usuarios.\n\n{ex.Message}");
                 return;
@@ -40,7 +35,6 @@ namespace Proyecto
             lblTitulo.Text = _primerInicio ? "Crea la cuenta de administrador" : "Inicia sesión en EcoFacility";
             btnIngresar.Text = _primerInicio ? "Crear cuenta" : "Ingresar";
 
-            // El título cambia de largo: se vuelve a centrar sobre el panel.
             lblTitulo.Left = panelLogin.Left + (panelLogin.Width - lblTitulo.Width) / 2;
         }
 
@@ -92,7 +86,6 @@ namespace Proyecto
             Hide();
         }
 
-        // El ojo muestra u oculta la contraseña.
         private void picVerContrasena_Click(object sender, EventArgs e)
         {
             txtContrasena.UseSystemPasswordChar = !txtContrasena.UseSystemPasswordChar;

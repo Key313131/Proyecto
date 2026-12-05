@@ -2,15 +2,8 @@
 {
     partial class VistaConsultas
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Component Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             dgvResultados = new DataGridView();
@@ -48,26 +37,17 @@
             ((System.ComponentModel.ISupportInitialize)nudId).BeginInit();
             panelFiltros.SuspendLayout();
             SuspendLayout();
-            //
-            // dgvResultados
-            //
             dgvResultados.Dock = DockStyle.Fill;
             dgvResultados.Name = "dgvResultados";
             dgvResultados.Size = new Size(767, 400);
             dgvResultados.TabIndex = 0;
             dgvResultados.CellValueNeeded += dgvResultados_CellValueNeeded;
-            //
-            // lblSensor
-            //
             lblSensor.AutoSize = true;
             lblSensor.Location = new Point(16, 10);
             lblSensor.Name = "lblSensor";
             lblSensor.Size = new Size(150, 23);
             lblSensor.TabIndex = 0;
             lblSensor.Text = "Sensor";
-            //
-            // cmbSensor
-            //
             cmbSensor.BackColor = Color.FromArgb(3, 14, 32);
             cmbSensor.DisplayMember = "Texto";
             cmbSensor.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -78,9 +58,6 @@
             cmbSensor.Size = new Size(218, 31);
             cmbSensor.TabIndex = 1;
             cmbSensor.ValueMember = "Id";
-            //
-            // chkFechas
-            //
             chkFechas.AutoSize = true;
             chkFechas.Location = new Point(16, 78);
             chkFechas.Name = "chkFechas";
@@ -89,36 +66,24 @@
             chkFechas.Text = "Filtrar por fechas";
             chkFechas.UseVisualStyleBackColor = true;
             chkFechas.CheckedChanged += chkFechas_CheckedChanged;
-            //
-            // dtpDesde
-            //
             dtpDesde.CustomFormat = "dd/MM/yyyy HH:mm";
             dtpDesde.Format = DateTimePickerFormat.Custom;
             dtpDesde.Location = new Point(16, 108);
             dtpDesde.Name = "dtpDesde";
             dtpDesde.Size = new Size(218, 30);
             dtpDesde.TabIndex = 3;
-            //
-            // dtpHasta
-            //
             dtpHasta.CustomFormat = "dd/MM/yyyy HH:mm";
             dtpHasta.Format = DateTimePickerFormat.Custom;
             dtpHasta.Location = new Point(16, 144);
             dtpHasta.Name = "dtpHasta";
             dtpHasta.Size = new Size(218, 30);
             dtpHasta.TabIndex = 4;
-            //
-            // lblCriterio
-            //
             lblCriterio.AutoSize = true;
             lblCriterio.Location = new Point(16, 186);
             lblCriterio.Name = "lblCriterio";
             lblCriterio.Size = new Size(150, 23);
             lblCriterio.TabIndex = 5;
             lblCriterio.Text = "Ordenar por";
-            //
-            // cmbCriterio
-            //
             cmbCriterio.BackColor = Color.FromArgb(3, 14, 32);
             cmbCriterio.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCriterio.FlatStyle = FlatStyle.Flat;
@@ -127,9 +92,6 @@
             cmbCriterio.Name = "cmbCriterio";
             cmbCriterio.Size = new Size(218, 31);
             cmbCriterio.TabIndex = 6;
-            //
-            // chkDescendente
-            //
             chkDescendente.AutoSize = true;
             chkDescendente.Location = new Point(16, 252);
             chkDescendente.Name = "chkDescendente";
@@ -137,9 +99,6 @@
             chkDescendente.TabIndex = 7;
             chkDescendente.Text = "Descendente";
             chkDescendente.UseVisualStyleBackColor = true;
-            //
-            // btnConsultar
-            //
             btnConsultar.BackColor = Color.FromArgb(8, 86, 188);
             btnConsultar.FlatAppearance.BorderSize = 0;
             btnConsultar.FlatStyle = FlatStyle.Flat;
@@ -151,18 +110,12 @@
             btnConsultar.Text = "Consultar";
             btnConsultar.UseVisualStyleBackColor = false;
             btnConsultar.Click += btnConsultar_Click;
-            //
-            // lblId
-            //
             lblId.AutoSize = true;
             lblId.Location = new Point(16, 346);
             lblId.Name = "lblId";
             lblId.Size = new Size(160, 23);
             lblId.TabIndex = 9;
             lblId.Text = "Buscar lectura por Id";
-            //
-            // nudId
-            //
             nudId.BackColor = Color.FromArgb(3, 14, 32);
             nudId.BorderStyle = BorderStyle.FixedSingle;
             nudId.ForeColor = Color.White;
@@ -173,9 +126,6 @@
             nudId.Size = new Size(110, 30);
             nudId.TabIndex = 10;
             nudId.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            //
-            // btnBuscarId
-            //
             btnBuscarId.BackColor = Color.FromArgb(8, 86, 188);
             btnBuscarId.FlatAppearance.BorderSize = 0;
             btnBuscarId.FlatStyle = FlatStyle.Flat;
@@ -187,9 +137,6 @@
             btnBuscarId.Text = "Buscar";
             btnBuscarId.UseVisualStyleBackColor = false;
             btnBuscarId.Click += btnBuscarId_Click;
-            //
-            // panelFiltros
-            //
             panelFiltros.AutoScroll = true;
             panelFiltros.BackColor = Color.FromArgb(13, 34, 65);
             panelFiltros.Controls.Add(lblSensor);
@@ -208,9 +155,6 @@
             panelFiltros.Name = "panelFiltros";
             panelFiltros.Size = new Size(250, 628);
             panelFiltros.TabIndex = 2;
-            //
-            // lblEstado
-            //
             lblEstado.Dock = DockStyle.Bottom;
             lblEstado.ForeColor = Color.FromArgb(174, 180, 194);
             lblEstado.Name = "lblEstado";
@@ -218,9 +162,6 @@
             lblEstado.TabIndex = 3;
             lblEstado.Text = "Listo";
             lblEstado.TextAlign = ContentAlignment.MiddleLeft;
-            //
-            // lblTitulo
-            //
             lblTitulo.Dock = DockStyle.Top;
             lblTitulo.Font = new Font("Bahnschrift Condensed", 22.25F);
             lblTitulo.Name = "lblTitulo";
@@ -228,9 +169,6 @@
             lblTitulo.TabIndex = 4;
             lblTitulo.Text = "Consultas de lecturas";
             lblTitulo.TextAlign = ContentAlignment.MiddleLeft;
-            //
-            // VistaConsultas
-            //
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(3, 14, 32);

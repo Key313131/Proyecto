@@ -21,7 +21,6 @@ namespace Proyecto.Infraestructure
 
         private RepositoryUsuario() : base(Configuration.ArchivoUsuarios) { }
 
-        // El nombre se compara sin distinguir mayúsculas: "Ana" y "ana" son el mismo usuario.
         public Usuario? GetByNombre(string nombre)
         {
             string buscado = (nombre ?? "").Trim();

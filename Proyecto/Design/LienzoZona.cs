@@ -20,7 +20,6 @@ namespace Proyecto.Design
 
         public LienzoZona()
         {
-            // evita el parpadeo y vuelve a dibujar cuando cambia el tamaño
             DoubleBuffered = true;
             ResizeRedraw = true;
         }
@@ -30,7 +29,7 @@ namespace Proyecto.Design
             _zona = zona;
             _sensores = sensores.ToList();
             _resaltado = resaltado;
-            Invalidate(); // pide a Windows que llame a OnPaint
+            Invalidate();
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -104,14 +103,12 @@ namespace Proyecto.Design
             Color cabeza = sensor.Activo ? RojoSensor : GrisSensor;
             Color ondas = sensor.Activo ? NaranjaOndas : GrisSensor;
 
-            // circulo gris
             if (sensor.Id == _resaltado)
             {
                 using Pen anillo = new Pen(Color.White, 2);
                 g.DrawEllipse(anillo, x - 26, y - 22, 52, 52);
             }
 
-            // onditas
             using (Pen lapiz = new Pen(ondas, 2.5f))
             {
                 for (int radio = 9; radio <= 21; radio += 6)
@@ -121,7 +118,6 @@ namespace Proyecto.Design
             }
 
 
-            // cabeza
             using (SolidBrush brocha = new SolidBrush(cabeza))
             {
                 g.FillRectangle(brocha, x - 8, y - 9, 16, 11);

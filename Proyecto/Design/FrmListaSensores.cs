@@ -48,7 +48,6 @@ namespace Proyecto.Design
 
             IEnumerable<Sensor> sensores = zonaId == TodasLasZonas ? _sensores.Todos() : _sensores.DeZona(zonaId);
 
-            // polimorfismo con interfaces
             dgvSensores.DataSource = sensores
                 .Select(s => new
                 {

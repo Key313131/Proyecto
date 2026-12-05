@@ -4,18 +4,16 @@ using Proyecto.DynamicStructure;
 
 namespace Proyecto.Calculo
 {
-    // Lo que el usuario decide para el día.
     internal class ParametrosRiego
     {
-        public double Temperatura { get; init; } = 22;          // °C previstos
-        public double HorasSol { get; init; } = 12;             // horas de luz del día
-        public double Presupuesto { get; init; }                // $ disponibles hoy
-        public double Tarifa { get; init; } = 5000;             // $ por m³
+        public double Temperatura { get; init; } = 22;
+        public double HorasSol { get; init; } = 12;
+        public double Presupuesto { get; init; }
+        public double Tarifa { get; init; } = 5000;
         public TimeSpan Inicio { get; init; } = TimeSpan.FromHours(5);
-        public double HorasDisponibles { get; init; } = 3;      // cuánto tiempo puede regarse
+        public double HorasDisponibles { get; init; } = 3;
     }
 
-    // Lo que se midió en cada zona (lo junta el servicio a partir de las lecturas).
     internal class EntradaZona
     {
         public ZonaVerde Zona { get; init; } = null!;
@@ -30,9 +28,9 @@ namespace Proyecto.Calculo
         public double Humedad { get; init; }
         public bool Regar { get; set; }
         public string Motivo { get; set; } = "";
-        public double Necesidad { get; init; }      // W: lo ideal
-        public double Minimo { get; init; }         // lo necesario para la humedad mínima
-        public double Litros { get; set; }          // lo que se le asigna
+        public double Necesidad { get; init; }
+        public double Minimo { get; init; }
+        public double Litros { get; set; }
         public bool EnMinimo { get; set; }
         public TimeSpan? Desde { get; set; }
         public TimeSpan? Hasta { get; set; }
@@ -43,33 +41,24 @@ namespace Proyecto.Calculo
     internal class PlanRiego
     {
         public Lista<FilaPlan> Zonas { get; } = new Lista<FilaPlan>();
-        public double CaudalPrincipal { get; set; }     // L/min por el tubo principal
-        public double AguaDisponible { get; set; }      // L en la ventana de riego
-        public double LitrosPorDinero { get; set; }     // L que se pueden pagar
-        public double Limite { get; set; }             // B = min(agua, dinero)
+        public double CaudalPrincipal { get; set; }
+        public double AguaDisponible { get; set; }
+        public double LitrosPorDinero { get; set; }
+        public double Limite { get; set; }
         public bool LimitaElDinero { get; set; }
         public bool Factible { get; set; } = true;
         public double TotalNecesidad { get; set; }
         public double TotalMinimo { get; set; }
         public double TotalLitros { get; set; }
         public double CostoTotal { get; set; }
-        public Lista<string> Resumen { get; } = new Lista<string>();   // para el usuario
+        public Lista<string> Resumen { get; } = new Lista<string>();
     }
 
-    // Arma el plan de riego del día. Es matemática pura: no lee archivos, así se puede probar.
-    //
-    //  1. ¿Cuánta agua necesita cada zona?   W(T, H, A, S)          (función de varias variables)
-    //  2. ¿Cuánta agua tenemos?              Q = ∬ v·n dS (tubo), V = Q · t   (integral doble de flujo)
-    //  3. ¿Cuánta podemos pagar?             presupuesto / tarifa
-    //  4. ¿Cómo la repartimos si no alcanza? Lagrange con humedad mínima garantizada
-    //  5. ¿A qué hora riega cada zona?       una zona tras otra, la más seca primero
     internal static class PlanificadorRiego
     {
-        // Tubo principal de 2 pulgadas (5,08 cm de diámetro) y velocidad del agua en su centro.
-        public const double RadioTuboPrincipal = 0.0254;    // m
-        public const double VelocidadCentro = 1.2;          // m/s
+        public const double RadioTuboPrincipal = 0.0254;
+        public const double VelocidadCentro = 1.2;
 
-        // Caudal del tubo principal en L/min, calculado con la integral de flujo.
         public static double CaudalPrincipal()
         {
             double metrosCubicosPorSegundo = Integrales.FlujoTubo(RadioTuboPrincipal, VelocidadCentro);
@@ -81,7 +70,6 @@ namespace Proyecto.Calculo
             PlanRiego plan = new PlanRiego();
             Lista<ZonaReparto> aRegar = new Lista<ZonaReparto>();
 
-            // 1. Necesidad de cada zona y decisión de regar o no.
             foreach (EntradaZona e in entradas)
             {
                 VariablesAgua v = new VariablesAgua(p.Temperatura, e.Humedad, e.Zona.AreaM2, p.HorasSol);
@@ -115,17 +103,14 @@ namespace Proyecto.Calculo
                 plan.Zonas.Add(fila);
             }
 
-            // 2. Agua disponible: caudal del tubo principal × tiempo de la ventana de riego.
             plan.CaudalPrincipal = CaudalPrincipal();
             plan.AguaDisponible = plan.CaudalPrincipal * p.HorasDisponibles * 60;
 
-            // 3. Agua que se puede pagar.
             plan.LitrosPorDinero = p.Tarifa <= 0 ? 0 : p.Presupuesto / p.Tarifa * 1000;
 
             plan.LimitaElDinero = plan.LitrosPorDinero < plan.AguaDisponible;
             plan.Limite = Math.Min(plan.AguaDisponible, plan.LitrosPorDinero);
 
-            // 4. Reparto con Lagrange (si alcanza para todo, cada zona recibe lo que necesita).
             ResultadoReparto reparto = RepartoLagrange.Repartir(aRegar, plan.Limite);
             plan.Factible = reparto.Factible;
             foreach (ZonaReparto z in reparto.Zonas)
@@ -138,8 +123,6 @@ namespace Proyecto.Calculo
                 plan.CostoTotal += fila.Costo;
             }
 
-            // 5. Horario: se abre la válvula de una zona a la vez, empezando por la más seca
-            //    respecto a su mínimo. Duración = litros / caudal.
             FilaPlan[] orden = plan.Zonas.Where(f => f.Regar && f.Litros > 0).ToArray();
             Ordenamiento.MergeSort(orden, (a, b) =>
                 (a.Humedad - a.Zona.HumedadMinima).CompareTo(b.Humedad - b.Zona.HumedadMinima));
@@ -156,7 +139,6 @@ namespace Proyecto.Calculo
             return plan;
         }
 
-        // Lo esencial, en palabras del usuario.
         private static void EscribirResumen(PlanRiego plan, ParametrosRiego p, FilaPlan[] orden)
         {
             int total = plan.Zonas.Count;
@@ -175,7 +157,6 @@ namespace Proyecto.Calculo
             }
             else
             {
-                // Hay zonas secas pero el límite es 0 (sin presupuesto o sin horas de riego).
                 plan.Resumen.Add($"{necesitan} zona(s) necesitan agua, pero hoy no hay agua ni presupuesto para regar.");
             }
 
@@ -202,7 +183,6 @@ namespace Proyecto.Calculo
 
         public static string Hora(TimeSpan t)
         {
-            // Si el riego pasa de medianoche se muestra la hora del día siguiente.
             TimeSpan delDia = TimeSpan.FromMinutes(Math.Round(t.TotalMinutes) % (24 * 60));
             return $"{(int)delDia.TotalHours:00}:{delDia.Minutes:00}";
         }

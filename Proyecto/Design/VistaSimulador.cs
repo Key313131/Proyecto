@@ -5,8 +5,6 @@ using Proyecto.Simulation;
 
 namespace Proyecto.Design
 {
-    // Pantalla del simulador: lo inicia o detiene y muestra la última lectura de cada sensor.
-    // El simulador sigue corriendo aunque se cambie de pantalla; esta vista solo lo observa.
     public partial class VistaSimulador : UserControl
     {
         private readonly SimuladorSensores _sim;
@@ -20,8 +18,6 @@ namespace Proyecto.Design
             _sensores = new ServicioSensores();
             _zonas = new ServicioZonas();
 
-            // Carga lecturas.csv ya (si está dañado, Principal lo avisa al abrir la vista)
-            // y pone el reloj en la hora de la última lectura guardada.
             _sim.Retomar();
 
             Tema.Tabla(dgvLecturas);
@@ -33,19 +29,15 @@ namespace Proyecto.Design
 
             nudIntervalo.Value = Math.Clamp(_sim.IntervaloMs, (int)nudIntervalo.Minimum, (int)nudIntervalo.Maximum);
 
-            // Suscribirse: cuando el simulador avise, se llaman estos métodos.
             _sim.PasoTerminado += Refrescar;
             _sim.Aviso += AgregarEvento;
 
-            // Al cerrar la vista hay que desuscribirse; si no, el simulador seguiría
-            // llamando a métodos de controles que ya no existen.
             Disposed += (s, a) =>
             {
                 _sim.PasoTerminado -= Refrescar;
                 _sim.Aviso -= AgregarEvento;
             };
 
-            // Los avisos anteriores se muestran del más nuevo al más viejo.
             foreach (string aviso in _sim.Historial)
             {
                 lstEventos.Items.Insert(0, aviso);
@@ -73,7 +65,6 @@ namespace Proyecto.Design
             Refrescar();
         }
 
-        // Cambiar el intervalo funciona incluso con la simulación en marcha.
         private void nudIntervalo_ValueChanged(object sender, EventArgs e)
         {
             _sim.IntervaloMs = (int)nudIntervalo.Value;
@@ -82,8 +73,6 @@ namespace Proyecto.Design
         private void Refrescar()
         {
 
-            // Se reutilizan las filas y solo se cambian sus valores: es más liviano que
-            // reemplazar el DataSource en cada paso, y la tabla no parpadea.
             int cantidad = _sim.UltimasLecturas.Count();
             if (dgvLecturas.Rows.Count != cantidad)
             {
@@ -121,7 +110,6 @@ namespace Proyecto.Design
             btnIniciar.Enabled = !_sim.EnMarcha;
             btnDetener.Enabled = _sim.EnMarcha;
 
-            // Un botón deshabilitado se pinta apagado para que se note que no se puede usar.
             btnIniciar.BackColor = btnIniciar.Enabled ? Color.LimeGreen : Tema.Linea;
             btnDetener.BackColor = btnDetener.Enabled ? Color.FromArgb(214, 69, 69) : Tema.Linea;
         }

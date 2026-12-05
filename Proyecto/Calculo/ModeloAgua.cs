@@ -2,27 +2,8 @@
 
 namespace Proyecto.Calculo
 {
-    // Las variables de las que depende la necesidad de agua.
-    // "record struct" crea un tipo pequeño de solo datos con constructor y ToString listos.
     internal readonly record struct VariablesAgua(double Temperatura, double Humedad, double Area, double HorasSol);
 
-    // Modelo de necesidad de agua de una zona: una función de VARIAS variables
-    //
-    //   W(T, H, A, S) = A · [ Kc · ET₀(T, S)  +  max(0, Hobj − H) / 100 · Pr · 1000 · θ ]
-    //                        └ lo que se evapora ┘   └ lo que falta para llegar a Hobj ┘
-    //
-    //   T  temperatura (°C)            H  humedad del suelo (%)
-    //   A  área (m²)                   S  horas de luz del día
-    //   Kc coeficiente de cultivo      Pr profundidad de raíz (m)
-    //   θ  porosidad: fracción del suelo que puede llenarse de agua
-    //   Hobj humedad objetivo = mínima + 15 (la misma regla del simulador)
-    //
-    // Los dos términos están en mm de agua (lámina). Como 1 mm sobre 1 m² son 1 litro,
-    // multiplicar por el área da litros por día.
-    //
-    // ET₀ (evapotranspiración de referencia) por el método de Blaney-Criddle (FAO):
-    //   ET₀ = p · (0,46 · T + 8,13)      con p = S / 4380 · 100
-    // p es el % de las horas de luz del año que tiene ese día (4380 h ≈ 12 h × 365).
     internal static class ModeloAgua
     {
         public const double Porosidad = 0.4;
@@ -40,19 +21,16 @@ namespace Proyecto.Calculo
             return Math.Max(0, p * (0.46 * temperatura + 8.13));
         }
 
-        // Lámina (mm) para volver a "humedadObjetivo" con suelo de profundidad "raiz".
         public static double LaminaReposicion(double humedad, double humedadObjetivo, double raiz)
         {
             return Math.Max(0, humedadObjetivo - humedad) / 100 * raiz * 1000 * Porosidad;
         }
 
-        // Litros por día que necesita la zona.
         public static double Necesidad(ZonaVerde zona, VariablesAgua v)
         {
             return Necesidad(zona, v, HumedadObjetivo(zona));
         }
 
-        // Con otra humedad objetivo: con la humedad MÍNIMA da el agua mínima del reparto.
         public static double Necesidad(ZonaVerde zona, VariablesAgua v, double humedadObjetivo)
         {
             double evaporacion = zona.Kc * Et0(v.Temperatura, v.HorasSol);

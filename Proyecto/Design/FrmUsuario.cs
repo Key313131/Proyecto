@@ -5,8 +5,6 @@ using Proyecto.Servicios;
 
 namespace Proyecto.Design
 {
-    // Formulario para que el administrador registre un usuario nuevo.
-    // Los usuarios registrados aquí pueden entrar al programa, pero no registrar a otros.
     public partial class FrmUsuario : Form
     {
         private readonly ServicioUsuarios _usuarios;

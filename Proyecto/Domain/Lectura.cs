@@ -58,7 +58,6 @@ namespace Proyecto.Domain
             return new Lectura { Id = id, SensorId = sensorId, FechaHora = fechaHora, Valor = valor };
         }
 
-        // Formato: Id;SensorId;FechaHora;Valor
         private const int Campos = 4;
 
         public static string Serialize(Lectura l)

@@ -35,13 +35,11 @@ namespace Proyecto.Servicios
             return _sensores.SiguienteId();
         }
 
-        // ¿Hay algo que el simulador pueda medir? Un sensor activo en una zona activa.
         public bool HaySimulables()
         {
             return _sensores.GetAll().Any(s => s.Activo && _zonas.GetById(s.ZonaId)?.Activo == true);
         }
 
-        // Igual que en zonas: crea si el Id no existe, actualiza si ya existe.
         public void Guardar(Sensor sensor)
         {
             if (_sensores.Exists(sensor.Id))

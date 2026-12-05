@@ -33,16 +33,12 @@ namespace Proyecto.Persistence
                         continue;
                     }
 
-                    // Una linea dañada lanza DatosCorruptosException no se atrapa aqui
-                    // ignorarla y guardar despues borraria ese dato sin avisar
                     list.Add(T.Create(line));
                 }
             }
 
             return list;
         }
-
-        //  ==================================================
 
         public void SaveAll(IEnumerable<T> list)
         {
@@ -59,8 +55,6 @@ namespace Proyecto.Persistence
                 Directory.CreateDirectory(carpeta);
             }
 
-            // Se escribe primero en un temporal y luego se reemplaza el original
-            // Si algo falla a mitad de camino, el archivo original queda intacto
             string temporal = _path + ".tmp";
 
             using (StreamWriter sw = new StreamWriter(temporal))

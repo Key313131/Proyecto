@@ -2,15 +2,8 @@
 {
     partial class VistaZonas
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Component Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             lienzo = new LienzoZona();
@@ -43,9 +32,6 @@
             ((System.ComponentModel.ISupportInitialize)nudId).BeginInit();
             panelAcciones.SuspendLayout();
             SuspendLayout();
-            // 
-            // lienzo
-            // 
             lienzo.BackColor = Color.FromArgb(3, 14, 32);
             lienzo.Dock = DockStyle.Fill;
             lienzo.Location = new Point(16, 72);
@@ -53,9 +39,6 @@
             lienzo.Size = new Size(787, 556);
             lienzo.TabIndex = 2;
             lienzo.TabStop = false;
-            // 
-            // panelAcciones
-            // 
             panelAcciones.Controls.Add(label1);
             panelAcciones.Controls.Add(cmbZona);
             panelAcciones.Controls.Add(label2);
@@ -70,18 +53,12 @@
             panelAcciones.Name = "panelAcciones";
             panelAcciones.Size = new Size(230, 628);
             panelAcciones.TabIndex = 1;
-            // 
-            // label1
-            // 
             label1.AutoSize = true;
             label1.Location = new Point(18, 18);
             label1.Name = "label1";
             label1.Size = new Size(40, 23);
             label1.TabIndex = 8;
             label1.Text = "Zona";
-            // 
-            // cmbZona
-            // 
             cmbZona.BackColor = Color.FromArgb(3, 14, 32);
             cmbZona.DisplayMember = "Texto";
             cmbZona.ValueMember = "Id";
@@ -93,18 +70,12 @@
             cmbZona.Name = "cmbZona";
             cmbZona.Size = new Size(194, 31);
             cmbZona.TabIndex = 0;
-            // 
-            // label2
-            // 
             label2.AutoSize = true;
             label2.Location = new Point(18, 90);
             label2.Name = "label2";
             label2.Size = new Size(20, 23);
             label2.TabIndex = 9;
             label2.Text = "Id";
-            // 
-            // nudId
-            // 
             nudId.BackColor = Color.FromArgb(3, 14, 32);
             nudId.BorderStyle = BorderStyle.FixedSingle;
             nudId.ForeColor = Color.White;
@@ -114,9 +85,6 @@
             nudId.TabIndex = 1;
             nudId.Maximum = new decimal(new int[] { 999999999, 0, 0, 0 });
             nudId.ValueChanged += nudId_ValueChanged;
-            // 
-            // btnAgregar
-            // 
             btnAgregar.BackColor = Color.LimeGreen;
             btnAgregar.FlatAppearance.BorderSize = 0;
             btnAgregar.FlatStyle = FlatStyle.Flat;
@@ -128,9 +96,6 @@
             btnAgregar.Text = "Agregar";
             btnAgregar.UseVisualStyleBackColor = false;
             btnAgregar.Click += btnAgregar_Click;
-            // 
-            // btnActualizar
-            // 
             btnActualizar.BackColor = Color.FromArgb(8, 86, 188);
             btnActualizar.FlatAppearance.BorderSize = 0;
             btnActualizar.FlatStyle = FlatStyle.Flat;
@@ -142,9 +107,6 @@
             btnActualizar.Text = "Actualizar";
             btnActualizar.UseVisualStyleBackColor = false;
             btnActualizar.Click += btnActualizar_Click;
-            // 
-            // btnDesactivar
-            // 
             btnDesactivar.BackColor = Color.FromArgb(214, 69, 69);
             btnDesactivar.FlatAppearance.BorderSize = 0;
             btnDesactivar.FlatStyle = FlatStyle.Flat;
@@ -156,9 +118,6 @@
             btnDesactivar.Text = "Desactivar";
             btnDesactivar.UseVisualStyleBackColor = false;
             btnDesactivar.Click += btnDesactivar_Click;
-            // 
-            // btnListar
-            // 
             btnListar.BackColor = Color.FromArgb(3, 14, 32);
             btnListar.FlatAppearance.BorderSize = 0;
             btnListar.FlatStyle = FlatStyle.Flat;
@@ -170,9 +129,6 @@
             btnListar.Text = "Listar";
             btnListar.UseVisualStyleBackColor = false;
             btnListar.Click += btnListar_Click;
-            // 
-            // lblEstado
-            // 
             lblEstado.Dock = DockStyle.Bottom;
             lblEstado.ForeColor = Color.FromArgb(174, 180, 194);
             lblEstado.Location = new Point(16, 628);
@@ -181,9 +137,6 @@
             lblEstado.TabIndex = 3;
             lblEstado.Text = "Listo";
             lblEstado.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblTitulo
-            // 
             lblTitulo.Dock = DockStyle.Top;
             lblTitulo.Font = new Font("Bahnschrift Condensed", 22.25F);
             lblTitulo.Location = new Point(16, 0);
@@ -192,9 +145,6 @@
             lblTitulo.TabIndex = 3;
             lblTitulo.Text = "Zonas verdes";
             lblTitulo.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // VistaZonas
-            // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(3, 14, 32);

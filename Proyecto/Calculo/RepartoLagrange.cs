@@ -7,12 +7,11 @@ namespace Proyecto.Calculo
     {
         public ZonaVerde Zona { get; }
         public double Humedad { get; }
-        public double Necesidad { get; }    // Wᵢ: lo ideal (llegar a la humedad objetivo)
-        public double Minimo { get; }       // Mᵢ: lo mínimo (llegar a la humedad mínima)
+        public double Necesidad { get; }
+        public double Minimo { get; }
         public double Asignado { get; set; }
-        public bool EnMinimo { get; set; }  // true si quedó en el mínimo (restricción activa)
+        public bool EnMinimo { get; set; }
 
-        // Peso del déficit: pᵢ = Kcᵢ / Aᵢ. Ver la explicación en RepartoLagrange.
         public double Peso => Zona.Kc / Zona.AreaM2;
         public double PorcentajeCubierto => Necesidad <= 0 ? 100 : Asignado / Necesidad * 100;
 
@@ -36,26 +35,6 @@ namespace Proyecto.Calculo
         public double TotalAsignado { get; set; }
     }
 
-    // Reparte un presupuesto fijo de agua entre las zonas con MULTIPLICADORES DE LAGRANGE.
-    //
-    // Problema: con B litros (lo que alcanza el dinero) no se puede dar a cada zona todo
-    // lo que necesita (Wᵢ). ¿Cuánto (xᵢ) le toca a cada una?
-    //
-    //   minimizar   D(x) = Σ pᵢ · (Wᵢ − xᵢ)²          "daño" por el agua que falta
-    //   sujeto a    Σ xᵢ = B                         se usa todo el presupuesto
-    //               xᵢ ≥ Mᵢ                          humedad mínima garantizada
-    //
-    // pᵢ = Kcᵢ / Aᵢ: el déficit pesa más en plantas que consumen más (Kc alto) y, al dividir
-    // por el área, se compara la lámina que falta (mm) y no los litros.
-    //
-    // Lagrangiano:  L(x, λ) = Σ pᵢ (Wᵢ − xᵢ)² + λ (Σ xᵢ − B)
-    //   ∂L/∂xᵢ = −2 pᵢ (Wᵢ − xᵢ) + λ = 0   →   xᵢ = Wᵢ − λ / (2 pᵢ)
-    //   ∂L/∂λ  = Σ xᵢ − B = 0             →   λ = 2 (Σ Wᵢ − B) / Σ (1/pᵢ)
-    //
-    // Si a una zona le toca menos que su mínimo, se fija en Mᵢ (la restricción queda
-    // "activa") y se vuelve a calcular λ con las demás. Esto son las condiciones de
-    // Karush-Kuhn-Tucker, la extensión de Lagrange para restricciones de desigualdad.
-    // λ es el "precio sombra": cuánto bajaría el daño con un litro más de presupuesto.
     internal static class RepartoLagrange
     {
         public static ResultadoReparto Repartir(Lista<ZonaReparto> zonas, double litros)
@@ -74,7 +53,6 @@ namespace Proyecto.Calculo
                 return r;
             }
 
-            // Caso 1: alcanza para todo. Cada zona recibe lo que necesita y sobra agua.
             if (litros >= r.TotalNecesidad)
             {
                 foreach (ZonaReparto z in r.Zonas)
@@ -85,13 +63,11 @@ namespace Proyecto.Calculo
                 return r;
             }
 
-            // Caso 2: ni siquiera alcanza para los mínimos: el problema no tiene solución.
             if (litros < r.TotalMinimo)
             {
                 r.Factible = false;
                 foreach (ZonaReparto z in r.Zonas)
                 {
-                    // Se reparte en proporción al mínimo solo para mostrar algo.
                     z.Asignado = r.TotalMinimo <= 0 ? 0 : litros * z.Minimo / r.TotalMinimo;
                     z.EnMinimo = true;
                 }
@@ -99,7 +75,6 @@ namespace Proyecto.Calculo
                 return r;
             }
 
-            // Caso 3: Lagrange con las zonas "libres"; las que bajan del mínimo se fijan.
             bool huboCambios = true;
             while (huboCambios)
             {
@@ -134,7 +109,7 @@ namespace Proyecto.Calculo
                     z.Asignado = z.Necesidad - r.Lambda / (2 * z.Peso);
                     if (z.Asignado < z.Minimo)
                     {
-                        z.EnMinimo = true;      // restricción activa: se fija y se repite
+                        z.EnMinimo = true;
                         huboCambios = true;
                     }
                 }

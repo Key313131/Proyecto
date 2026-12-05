@@ -4,10 +4,6 @@ using Proyecto.Servicios;
 
 namespace Proyecto.Design
 {
-    // Plan de riego del día: qué zonas regar, cuánto, a qué hora y cuánto cuesta.
-    //
-    // Al usuario se le muestra solo lo esencial. El "por qué" de cada número (el modelo
-    // W, la integral de flujo, Lagrange) está en Calculo/PlanificadorRiego y RepartoLagrange.
     public partial class VistaCalculo : UserControl
     {
         private readonly ServicioRiego _riego;
@@ -41,7 +37,6 @@ namespace Proyecto.Design
                 UiHelper.Poner(nudTemp, temperatura.Value);
             }
 
-            // Presupuesto sugerido: lo que cuesta darle a cada zona todo lo que necesita.
             double completo = _riego.CostoCompleto(Parametros());
             UiHelper.Poner(nudPresupuesto, Math.Ceiling(completo / 1000) * 1000);
 
@@ -80,7 +75,6 @@ namespace Proyecto.Design
                 Costo = f.Regar ? f.Costo.ToString("N0") : "—"
             }).ToList();
 
-            // Un Label (a diferencia de un ListBox) parte las líneas largas para que quepan.
             lblResumen.Text = string.Join(Environment.NewLine + Environment.NewLine, _plan.Resumen);
 
             lblEstado.Text = _plan.Factible ? "Plan calculado" : "El presupuesto o el agua no alcanzan para la humedad mínima";

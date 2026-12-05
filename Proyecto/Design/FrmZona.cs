@@ -61,8 +61,6 @@ namespace Proyecto.Design
                     (double)nudRaiz.Value,
                     chkActivo.Checked);
 
-                // Se recuerda el Id antes de guardar: si el archivo falla y se reintenta,
-                // se sigue usando el mismo Id (el servicio lo actualiza en vez de crearlo otra vez).
                 _idActual = id;
                 IdGuardado = id;
 

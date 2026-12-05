@@ -32,30 +32,11 @@ namespace Proyecto.Domain
         public string Unidad => Tipo switch
         {
             TipoSensor.HumedadSuelo => "%",
-            TipoSensor.Caudal => "L/min", // remover posiblemente
+            TipoSensor.Caudal => "L/min",
             TipoSensor.Temperatura => "°C",
             TipoSensor.Lluvia => "mm",
             _ => ""
         };
-        //public string Unidad
-        //{
-        //    get
-        //    {
-        //        switch (Tipo)
-        //        {
-        //            case TipoSensor.HumedadSuelo:
-        //                return "%";
-        //            case TipoSensor.Caudal:
-        //                return "L/min";
-        //            case TipoSensor.Temperatura:
-        //                return "°C";
-        //            case TipoSensor.Lluvia:
-        //                return "mm";
-        //            default:
-        //                return "";
-        //        }
-        //    }
-        //}
         
         private Sensor() { }
         public static Sensor Create()
@@ -68,7 +49,6 @@ namespace Proyecto.Domain
             return Deserialize(text);
         }
 
-        // Formato: Id;ZonaId;Tipo;X;Y;Activo
         public static Sensor Create(long id, long zona, TipoSensor tipo, double x, double y, bool activo = true)
         {
             return new Sensor 
@@ -82,13 +62,12 @@ namespace Proyecto.Domain
             };
         }
 
-        // Devuelve una copia: si el repositorio rechaza el cambio, el original queda intacto.
         public Sensor ConEstado(bool activo)
         {
             return Create(Id, ZonaId, Tipo, x, y, activo);
         }
 
-        private const int campos = 6; // const = no permite cambiar el valor 
+        private const int campos = 6;
 
         public static string Serialize(Sensor sensor)
         {

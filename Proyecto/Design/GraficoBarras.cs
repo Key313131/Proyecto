@@ -2,7 +2,6 @@
 
 namespace Proyecto.Design
 {
-    // Gráfico de barras dobles: por cada zona, el consumo real al lado del tradicional.
     public class GraficoBarras : Control
     {
         private const int MargenIzq = 70;
@@ -46,7 +45,6 @@ namespace Proyecto.Design
 
             Leyenda(g, texto);
 
-            // Escala: la barra más alta llega casi arriba.
             double mayor = _datos.Max(d => Math.Max(d.real, d.tradicional));
             if (mayor <= 0)
             {
@@ -56,7 +54,6 @@ namespace Proyecto.Design
             float ancho = Width - MargenIzq - MargenDer;
             float baseY = MargenArriba + alto;
 
-            // Líneas guía: 0, 50 % y 100 % del máximo.
             using Pen guia = new Pen(Tema.Linea, 1);
             using Font chica = new Font(Font.FontFamily, Font.Size * 0.75f);
             for (int i = 0; i <= 2; i++)

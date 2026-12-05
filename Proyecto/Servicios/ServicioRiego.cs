@@ -6,7 +6,6 @@ using Proyecto.Simulation;
 
 namespace Proyecto.Servicios
 {
-    // Junta lo medido por los sensores y se lo pasa al planificador (matemática pura).
     internal class ServicioRiego
     {
         private readonly RepositoryZona _zonas;
@@ -30,7 +29,6 @@ namespace Proyecto.Servicios
             return PlanificadorRiego.Calcular(Entradas(), parametros);
         }
 
-        // Cuánto costaría darle a cada zona todo lo que necesita (sirve de presupuesto sugerido).
         public double CostoCompleto(ParametrosRiego parametros)
         {
             ParametrosRiego sinLimite = new ParametrosRiego
@@ -44,7 +42,6 @@ namespace Proyecto.Servicios
             return Planificar(sinLimite).CostoTotal;
         }
 
-        // Temperatura de hoy: el promedio de la última lectura de cada sensor de temperatura activo.
         public double? TemperaturaActual()
         {
             Lista<Lectura> ultimas = new Lista<Lectura>();
@@ -62,7 +59,6 @@ namespace Proyecto.Servicios
             return ultimas.Count == 0 ? null : ultimas.Average(l => l.Valor);
         }
 
-        // Lo medido en cada zona activa.
         private Lista<EntradaZona> Entradas()
         {
             SimuladorSensores simulador = SimuladorSensores.GetInstance();
@@ -70,11 +66,9 @@ namespace Proyecto.Servicios
 
             foreach (ZonaVerde zona in _zonas.GetAll().Where(z => z.Activo))
             {
-                // Humedad: promedio de la última lectura de cada sensor de humedad activo.
                 Lista<Lectura> humedades = Ultimas(zona, TipoSensor.HumedadSuelo);
                 double? humedad = humedades.Count > 0 ? humedades.Average(l => l.Valor) : simulador.HumedadDe(zona.Id);
 
-                // Lluvia: la última lectura del pluviómetro de la zona.
                 bool lloviendo = Ultimas(zona, TipoSensor.Lluvia).Any(l => l.Valor > 0);
 
                 entradas.Add(new EntradaZona

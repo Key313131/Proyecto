@@ -16,15 +16,13 @@ namespace Proyecto.Calculo
     {
         public DateTime Desde { get; init; }
         public DateTime Hasta { get; init; }
-        public double Tarifa { get; init; } = 5000;             // $ por m³
-        public double LaminaTradicional { get; init; } = 5;     // mm por día (= L/m² por día)
-        public double MetaAhorro { get; init; } = 20;           // %
+        public double Tarifa { get; init; } = 5000;
+        public double LaminaTradicional { get; init; } = 5;
+        public double MetaAhorro { get; init; } = 20;
         public CriterioTablero Orden { get; init; } = CriterioTablero.Zona;
         public bool Descendente { get; init; }
     }
 
-    // Lo que se midió en una zona en el periodo: las lecturas de cada medidor de caudal,
-    // ya ordenadas por fecha.
     internal class EntradaConsumo
     {
         public ZonaVerde Zona { get; init; } = null!;
@@ -36,11 +34,11 @@ namespace Proyecto.Calculo
         public ZonaVerde Zona { get; init; } = null!;
         public bool TieneMedidor { get; init; }
         public int Lecturas { get; init; }
-        public double Litros { get; init; }             // consumo real
-        public double LitrosPorM2 { get; init; }        // eficiencia
+        public double Litros { get; init; }
+        public double LitrosPorM2 { get; init; }
         public double Costo { get; init; }
-        public double Tradicional { get; init; }        // lo que se habría gastado con lámina fija
-        public double Ahorro { get; init; }             // %
+        public double Tradicional { get; init; }
+        public double Ahorro { get; init; }
         public bool CumpleMeta { get; init; }
     }
 
@@ -52,19 +50,16 @@ namespace Proyecto.Calculo
         public double Dias { get; set; }
         public double Litros { get; set; }
         public double Costo { get; set; }
-        public double Area { get; set; }                // de las zonas con medidor
+        public double Area { get; set; }
         public double LitrosPorM2 { get; set; }
         public double Tradicional { get; set; }
-        public double Ahorro { get; set; }              // %
+        public double Ahorro { get; set; }
         public bool CumpleMeta { get; set; }
         public int ZonasSinMedidor { get; set; }
     }
 
-    // Indicadores del dashboard: consumo, costo, eficiencia (L/m²) y ahorro frente a
-    // un riego tradicional de lámina fija (regar todos los días lo mismo, sin mirar sensores).
     internal static class CalculoTablero
     {
-        // Un tramo de más de 2 pasos del simulador (20 min) sin lecturas se toma como hueco.
         public static readonly TimeSpan HuecoMaximo = TimeSpan.FromMinutes(20);
 
         public static Tablero Calcular(IEnumerable<EntradaConsumo> entradas, ParametrosTablero p)
@@ -81,7 +76,6 @@ namespace Proyecto.Calculo
                 double litros = 0;
                 int lecturas = 0;
 
-                // Si la zona tiene varios medidores, todos miden el mismo tubo: se promedian.
                 if (tieneMedidor)
                 {
                     double suma = 0;
@@ -126,7 +120,6 @@ namespace Proyecto.Calculo
             t.Ahorro = t.Tradicional > 0 ? (t.Tradicional - t.Litros) / t.Tradicional * 100 : 0;
             t.CumpleMeta = t.Tradicional > 0 && t.Ahorro >= p.MetaAhorro;
 
-            // Orden pedido por el usuario, con nuestro MergeSort (estable).
             FilaTablero[] orden = filas.ToArray();
             Comparison<FilaTablero> criterio = Comparador(p.Orden);
             Comparison<FilaTablero> comparar = p.Descendente ? (a, b) => criterio(b, a) : criterio;

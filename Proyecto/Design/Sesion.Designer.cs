@@ -2,15 +2,8 @@
 {
     partial class Sesion
     {
-        /// <summary>
-        ///  Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        ///  Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        ///  Required method for Designer support - do not modify
-        ///  the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             panelLogin = new Panel();
@@ -41,9 +30,6 @@
             ((System.ComponentModel.ISupportInitialize)picVerContrasena).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
-            // 
-            // panelLogin
-            // 
             panelLogin.BackColor = Color.FromArgb(13, 34, 65);
             panelLogin.BorderStyle = BorderStyle.FixedSingle;
             panelLogin.Controls.Add(picVerContrasena);
@@ -57,9 +43,6 @@
             panelLogin.Name = "panelLogin";
             panelLogin.Size = new Size(435, 425);
             panelLogin.TabIndex = 0;
-            // 
-            // picVerContrasena
-            // 
             picVerContrasena.BackColor = Color.FromArgb(3, 14, 32);
             picVerContrasena.Cursor = Cursors.Hand;
             picVerContrasena.Image = Properties.Resources.visibility_off_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24;
@@ -71,9 +54,6 @@
             picVerContrasena.TabIndex = 6;
             picVerContrasena.TabStop = false;
             picVerContrasena.Click += picVerContrasena_Click;
-            // 
-            // txtUsuario
-            // 
             txtUsuario.BackColor = Color.FromArgb(3, 14, 32);
             txtUsuario.BorderStyle = BorderStyle.FixedSingle;
             txtUsuario.Font = new Font("Bahnschrift Condensed", 18.25F);
@@ -84,9 +64,6 @@
             txtUsuario.PlaceholderText = "   Usuario";
             txtUsuario.Size = new Size(401, 44);
             txtUsuario.TabIndex = 1;
-            // 
-            // btnIngresar
-            // 
             btnIngresar.BackColor = Color.LimeGreen;
             btnIngresar.FlatStyle = FlatStyle.Popup;
             btnIngresar.Font = new Font("Bahnschrift Condensed", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -99,9 +76,6 @@
             btnIngresar.Text = "Ingresar";
             btnIngresar.UseVisualStyleBackColor = false;
             btnIngresar.Click += btnIngresar_Click;
-            // 
-            // lblContrasena
-            // 
             lblContrasena.AutoSize = true;
             lblContrasena.Font = new Font("Bahnschrift Condensed", 18.25F);
             lblContrasena.ForeColor = Color.FromArgb(254, 255, 255);
@@ -110,9 +84,6 @@
             lblContrasena.Size = new Size(135, 37);
             lblContrasena.TabIndex = 5;
             lblContrasena.Text = "Contraseña";
-            // 
-            // txtContrasena
-            // 
             txtContrasena.BackColor = Color.FromArgb(3, 14, 32);
             txtContrasena.BorderStyle = BorderStyle.FixedSingle;
             txtContrasena.Font = new Font("Bahnschrift Condensed", 18.25F);
@@ -124,9 +95,6 @@
             txtContrasena.Size = new Size(401, 44);
             txtContrasena.TabIndex = 2;
             txtContrasena.UseSystemPasswordChar = true;
-            // 
-            // lblUsuario
-            // 
             lblUsuario.AutoSize = true;
             lblUsuario.Font = new Font("Bahnschrift Condensed", 18.25F);
             lblUsuario.ForeColor = Color.FromArgb(254, 255, 255);
@@ -135,9 +103,6 @@
             lblUsuario.Size = new Size(95, 37);
             lblUsuario.TabIndex = 3;
             lblUsuario.Text = "Usuario";
-            // 
-            // lblTitulo
-            // 
             lblTitulo.AutoSize = true;
             lblTitulo.Font = new Font("Bahnschrift Condensed", 22.25F);
             lblTitulo.ForeColor = Color.FromArgb(254, 255, 255);
@@ -146,9 +111,6 @@
             lblTitulo.Size = new Size(358, 46);
             lblTitulo.TabIndex = 1;
             lblTitulo.Text = "Inicia sesión en EcoFacility";
-            // 
-            // picLogo
-            // 
             picLogo.BackColor = Color.Transparent;
             picLogo.Image = Properties.Resources.image_removebg_preview;
             picLogo.Location = new Point(563, 16);
@@ -158,9 +120,6 @@
             picLogo.SizeMode = PictureBoxSizeMode.StretchImage;
             picLogo.TabIndex = 2;
             picLogo.TabStop = false;
-            // 
-            // Sesion
-            // 
             AcceptButton = btnIngresar;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;

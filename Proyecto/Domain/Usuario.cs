@@ -4,12 +4,8 @@ using Proyecto.Tools;
 
 namespace Proyecto.Domain
 {
-    // Una cuenta para entrar al programa. No hay roles: el primer usuario que se crea es el
-    // administrador y es el único que puede registrar más usuarios.
-    // La contraseña no se guarda: solo su hash y su sal (ver Tools/Contrasenas).
     internal class Usuario : EntidadBase, IFactory<Usuario>, ISerialize<Usuario>
     {
-        // Largo mínimo del usuario y de la contraseña, para el administrador y para los demás.
         public const int LargoMinimo = 8;
         public const int LargoMaximoNombre = 30;
 
@@ -25,7 +21,6 @@ namespace Proyecto.Domain
                 {
                     throw new DomainExceptions($"El usuario debe tener entre {LargoMinimo} y {LargoMaximoNombre} caracteres.");
                 }
-                // Solo letras, números, punto, guion y guion bajo. Así nunca lleva el ";" del CSV.
                 if (!nombre.All(c => char.IsLetterOrDigit(c) || c is '.' or '-' or '_'))
                 {
                     throw new DomainExceptions("El usuario solo puede tener letras, números, punto, guion y guion bajo.");
@@ -50,8 +45,6 @@ namespace Proyecto.Domain
             return Deserialize(text);
         }
 
-        // Crea un usuario nuevo a partir de la contraseña escrita.
-        // El largo del nombre lo revisa el setter de Nombre.
         public static Usuario Nuevo(long id, string nombre, string contrasena, bool esAdmin)
         {
             if (string.IsNullOrEmpty(contrasena) || contrasena.Length < LargoMinimo)
@@ -63,7 +56,6 @@ namespace Proyecto.Domain
             return Create(id, nombre, hash, sal, esAdmin);
         }
 
-        // Formato: Id;Nombre;Hash;Sal;EsAdmin   (hash y sal en Base64)
         public static Usuario Create(long id, string nombre, byte[] hash, byte[] sal, bool esAdmin)
         {
             return new Usuario

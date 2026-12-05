@@ -4,12 +4,6 @@ using Proyecto.Infraestructure;
 
 namespace Proyecto.Servicios
 {
-    // Consultas sobre el historial de lecturas.
-    //
-    // Los métodos "Async" hacen el trabajo pesado con Task.Run en OTRO hilo. Antes de
-    // eso copian las lecturas a un arreglo, aquí mismo, en el hilo de quien llama (la
-    // interfaz). El otro hilo solo usa esa copia, nunca la Lista del repositorio, que el
-    // simulador puede estar modificando al mismo tiempo.
     internal class ServicioLecturas
     {
         private readonly RepositoryLectura _lecturas;

@@ -26,8 +26,6 @@ namespace Proyecto.Infraestructure
             return GetAll().Where(l => l.SensorId == sensorId);
         }
 
-        // Fecha de la lectura más reciente, o null si no hay ninguna.
-        // O(n): revisa todas, porque no se puede suponer que el archivo esté en orden.
         public DateTime? UltimaFecha()
         {
             DateTime? ultima = null;
@@ -41,7 +39,6 @@ namespace Proyecto.Infraestructure
             return ultima;
         }
 
-        // La lectura más reciente de un sensor, o null si no tiene. O(n).
         public Lectura? UltimaDe(long sensorId)
         {
             Lectura? ultima = null;
@@ -67,7 +64,6 @@ namespace Proyecto.Infraestructure
             base.Update(entity);
         }
 
-        // Llave forAnea: la lectura debe apuntar a un sensor que exista.
         private static void ValidarSensor(Lectura lectura)
         {
             if (!RepositorySensor.GetInstance().Exists(lectura.SensorId))

@@ -2,15 +2,8 @@
 {
     partial class FrmSensor
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             label1 = new Label();
@@ -44,18 +33,12 @@
             ((System.ComponentModel.ISupportInitialize)nudX).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudY).BeginInit();
             SuspendLayout();
-            // 
-            // label1
-            // 
             label1.AutoSize = true;
             label1.Location = new Point(12, 20);
             label1.Name = "label1";
             label1.Size = new Size(22, 23);
             label1.TabIndex = 30;
             label1.Text = "Id";
-            // 
-            // txtId
-            // 
             txtId.BackColor = Color.FromArgb(3, 14, 32);
             txtId.BorderStyle = BorderStyle.FixedSingle;
             txtId.ForeColor = Color.FromArgb(174, 180, 194);
@@ -65,18 +48,12 @@
             txtId.Size = new Size(200, 30);
             txtId.TabIndex = 0;
             txtId.TabStop = false;
-            // 
-            // label2
-            // 
             label2.AutoSize = true;
             label2.Location = new Point(12, 65);
             label2.Name = "label2";
             label2.Size = new Size(40, 23);
             label2.TabIndex = 31;
             label2.Text = "Zona";
-            // 
-            // cmbZona
-            // 
             cmbZona.BackColor = Color.FromArgb(3, 14, 32);
             cmbZona.DisplayMember = "Nombre";
             cmbZona.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -87,18 +64,12 @@
             cmbZona.Size = new Size(200, 31);
             cmbZona.TabIndex = 1;
             cmbZona.ValueMember = "Id";
-            // 
-            // label3
-            // 
             label3.AutoSize = true;
             label3.Location = new Point(12, 109);
             label3.Name = "label3";
             label3.Size = new Size(36, 23);
             label3.TabIndex = 32;
             label3.Text = "Tipo";
-            // 
-            // cmbTipo
-            // 
             cmbTipo.BackColor = Color.FromArgb(3, 14, 32);
             cmbTipo.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTipo.FlatStyle = FlatStyle.Flat;
@@ -107,18 +78,12 @@
             cmbTipo.Name = "cmbTipo";
             cmbTipo.Size = new Size(200, 31);
             cmbTipo.TabIndex = 2;
-            // 
-            // label4
-            // 
             label4.AutoSize = true;
             label4.Location = new Point(12, 152);
             label4.Name = "label4";
             label4.Size = new Size(152, 23);
             label4.TabIndex = 33;
             label4.Text = "X desde la esquina (m)";
-            // 
-            // nudX
-            // 
             nudX.BackColor = Color.FromArgb(3, 14, 32);
             nudX.BorderStyle = BorderStyle.FixedSingle;
             nudX.DecimalPlaces = 2;
@@ -128,18 +93,12 @@
             nudX.Name = "nudX";
             nudX.Size = new Size(200, 30);
             nudX.TabIndex = 3;
-            // 
-            // label5
-            // 
             label5.AutoSize = true;
             label5.Location = new Point(12, 196);
             label5.Name = "label5";
             label5.Size = new Size(152, 23);
             label5.TabIndex = 34;
             label5.Text = "Y desde la esquina (m)";
-            // 
-            // nudY
-            // 
             nudY.BackColor = Color.FromArgb(3, 14, 32);
             nudY.BorderStyle = BorderStyle.FixedSingle;
             nudY.DecimalPlaces = 2;
@@ -149,9 +108,6 @@
             nudY.Name = "nudY";
             nudY.Size = new Size(200, 30);
             nudY.TabIndex = 4;
-            // 
-            // chkActivo
-            // 
             chkActivo.AutoSize = true;
             chkActivo.Location = new Point(170, 238);
             chkActivo.Name = "chkActivo";
@@ -159,9 +115,6 @@
             chkActivo.TabIndex = 5;
             chkActivo.Text = "Activo";
             chkActivo.UseVisualStyleBackColor = false;
-            // 
-            // btnGuardar
-            // 
             btnGuardar.BackColor = Color.LimeGreen;
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
@@ -173,9 +126,6 @@
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = false;
             btnGuardar.Click += btnGuardar_Click;
-            // 
-            // btnCancelar
-            // 
             btnCancelar.BackColor = Color.FromArgb(13, 34, 65);
             btnCancelar.CausesValidation = false;
             btnCancelar.FlatAppearance.BorderSize = 0;
@@ -188,9 +138,6 @@
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = false;
             btnCancelar.Click += btnCancelar_Click;
-            // 
-            // FrmSensor
-            // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(3, 14, 32);

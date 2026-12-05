@@ -4,11 +4,11 @@
     {
         public string Linea { get; }
 
-        public DatosCorruptosException( // ====
+        public DatosCorruptosException(
             string mensaje,
             string linea,
             Exception? causa = null)
-            : base($"{mensaje} | Línea: \"{linea}\"", causa) // ====
+            : base($"{mensaje} | Línea: \"{linea}\"", causa)
         {
             Linea = linea;
         }

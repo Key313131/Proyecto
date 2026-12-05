@@ -2,15 +2,8 @@
 {
     partial class Principal
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             splitContainer1 = new SplitContainer();
@@ -47,17 +36,11 @@
             splitContainer1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)Logo).BeginInit();
             SuspendLayout();
-            // 
-            // splitContainer1
-            // 
             splitContainer1.Dock = DockStyle.Fill;
             splitContainer1.FixedPanel = FixedPanel.Panel1;
             splitContainer1.IsSplitterFixed = true;
             splitContainer1.Location = new Point(0, 0);
             splitContainer1.Name = "splitContainer1";
-            // 
-            // splitContainer1.Panel1
-            // 
             splitContainer1.Panel1.BackColor = Color.FromArgb(13, 34, 65);
             splitContainer1.Panel1.Controls.Add(btnUsuarios);
             splitContainer1.Panel1.Controls.Add(btnSalir);
@@ -69,9 +52,6 @@
             splitContainer1.Panel1.Controls.Add(btnZonas);
             splitContainer1.Panel1.Controls.Add(lblMarca);
             splitContainer1.Panel1.Controls.Add(Logo);
-            // 
-            // splitContainer1.Panel2
-            // 
             splitContainer1.Panel2.BackColor = Color.FromArgb(3, 14, 32);
             splitContainer1.Panel2.Controls.Add(panelContenido);
             splitContainer1.Panel2.Controls.Add(lblDatos);
@@ -79,9 +59,6 @@
             splitContainer1.SplitterDistance = 230;
             splitContainer1.SplitterWidth = 1;
             splitContainer1.TabIndex = 0;
-            // 
-            // btnUsuarios
-            // 
             btnUsuarios.BackColor = Color.FromArgb(13, 34, 65);
             btnUsuarios.Dock = DockStyle.Bottom;
             btnUsuarios.FlatAppearance.BorderSize = 0;
@@ -99,9 +76,6 @@
             btnUsuarios.UseVisualStyleBackColor = false;
             btnUsuarios.Visible = false;
             btnUsuarios.Click += btnUsuarios_Click;
-            // 
-            // btnSalir
-            // 
             btnSalir.BackColor = Color.FromArgb(13, 34, 65);
             btnSalir.Dock = DockStyle.Bottom;
             btnSalir.FlatAppearance.BorderSize = 0;
@@ -118,9 +92,6 @@
             btnSalir.TextAlign = ContentAlignment.MiddleLeft;
             btnSalir.UseVisualStyleBackColor = false;
             btnSalir.Click += btnSalir_Click;
-            // 
-            // btnTablero
-            // 
             btnTablero.BackColor = Color.FromArgb(13, 34, 65);
             btnTablero.Dock = DockStyle.Top;
             btnTablero.FlatAppearance.BorderSize = 0;
@@ -137,9 +108,6 @@
             btnTablero.TextAlign = ContentAlignment.MiddleLeft;
             btnTablero.UseVisualStyleBackColor = false;
             btnTablero.Click += btnTablero_Click;
-            // 
-            // btnCalculo
-            // 
             btnCalculo.BackColor = Color.FromArgb(13, 34, 65);
             btnCalculo.Dock = DockStyle.Top;
             btnCalculo.FlatAppearance.BorderSize = 0;
@@ -156,9 +124,6 @@
             btnCalculo.TextAlign = ContentAlignment.MiddleLeft;
             btnCalculo.UseVisualStyleBackColor = false;
             btnCalculo.Click += btnCalculo_Click;
-            // 
-            // btnConsultas
-            // 
             btnConsultas.BackColor = Color.FromArgb(13, 34, 65);
             btnConsultas.Dock = DockStyle.Top;
             btnConsultas.FlatAppearance.BorderSize = 0;
@@ -175,9 +140,6 @@
             btnConsultas.TextAlign = ContentAlignment.MiddleLeft;
             btnConsultas.UseVisualStyleBackColor = false;
             btnConsultas.Click += btnConsultas_Click;
-            // 
-            // btnSimulador
-            // 
             btnSimulador.BackColor = Color.FromArgb(13, 34, 65);
             btnSimulador.Dock = DockStyle.Top;
             btnSimulador.FlatAppearance.BorderSize = 0;
@@ -194,9 +156,6 @@
             btnSimulador.TextAlign = ContentAlignment.MiddleLeft;
             btnSimulador.UseVisualStyleBackColor = false;
             btnSimulador.Click += btnSimulador_Click;
-            // 
-            // btnSensores
-            // 
             btnSensores.BackColor = Color.FromArgb(13, 34, 65);
             btnSensores.Dock = DockStyle.Top;
             btnSensores.FlatAppearance.BorderSize = 0;
@@ -213,9 +172,6 @@
             btnSensores.TextAlign = ContentAlignment.MiddleLeft;
             btnSensores.UseVisualStyleBackColor = false;
             btnSensores.Click += btnSensores_Click;
-            // 
-            // btnZonas
-            // 
             btnZonas.BackColor = Color.FromArgb(13, 34, 65);
             btnZonas.Dock = DockStyle.Top;
             btnZonas.FlatAppearance.BorderSize = 0;
@@ -232,9 +188,6 @@
             btnZonas.TextAlign = ContentAlignment.MiddleLeft;
             btnZonas.UseVisualStyleBackColor = false;
             btnZonas.Click += btnZonas_Click;
-            // 
-            // lblMarca
-            // 
             lblMarca.Dock = DockStyle.Top;
             lblMarca.Font = new Font("Bahnschrift Condensed", 22.25F);
             lblMarca.ForeColor = Color.FromArgb(254, 255, 255);
@@ -244,9 +197,6 @@
             lblMarca.TabIndex = 3;
             lblMarca.Text = "EcoFacility";
             lblMarca.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // Logo
-            // 
             Logo.BackColor = Color.Transparent;
             Logo.Dock = DockStyle.Top;
             Logo.Image = Properties.Resources.image_removebg_preview;
@@ -256,18 +206,12 @@
             Logo.SizeMode = PictureBoxSizeMode.Zoom;
             Logo.TabIndex = 4;
             Logo.TabStop = false;
-            // 
-            // panelContenido
-            // 
             panelContenido.BackColor = Color.FromArgb(3, 14, 32);
             panelContenido.Dock = DockStyle.Fill;
             panelContenido.Location = new Point(0, 0);
             panelContenido.Name = "panelContenido";
             panelContenido.Size = new Size(1049, 692);
             panelContenido.TabIndex = 0;
-            // 
-            // lblDatos
-            // 
             lblDatos.Dock = DockStyle.Bottom;
             lblDatos.Font = new Font("Bahnschrift Condensed", 11.25F);
             lblDatos.ForeColor = Color.FromArgb(174, 180, 194);
@@ -278,9 +222,6 @@
             lblDatos.TabIndex = 1;
             lblDatos.Text = "Datos en:";
             lblDatos.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // Principal
-            // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(3, 14, 32);

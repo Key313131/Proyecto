@@ -2,15 +2,8 @@
 {
     partial class VistaTablero
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Component Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             dgvTablero = new DataGridView();
@@ -57,25 +46,16 @@
             panelTarjetas.SuspendLayout();
             panelDatos.SuspendLayout();
             SuspendLayout();
-            //
-            // dgvTablero
-            //
             dgvTablero.Dock = DockStyle.Fill;
             dgvTablero.Name = "dgvTablero";
             dgvTablero.Size = new Size(767, 400);
             dgvTablero.TabIndex = 0;
-            //
-            // grafico
-            //
             grafico.BackColor = Color.FromArgb(3, 14, 32);
             grafico.Dock = DockStyle.Top;
             grafico.ForeColor = Color.FromArgb(254, 255, 255);
             grafico.Name = "grafico";
             grafico.Size = new Size(767, 220);
             grafico.TabIndex = 1;
-            //
-            // lblConsumo
-            //
             lblConsumo.BackColor = Color.FromArgb(13, 34, 65);
             lblConsumo.Font = new Font("Bahnschrift Condensed", 15.75F);
             lblConsumo.Location = new Point(0, 6);
@@ -84,9 +64,6 @@
             lblConsumo.TabIndex = 0;
             lblConsumo.Text = "Consumo";
             lblConsumo.TextAlign = ContentAlignment.MiddleCenter;
-            //
-            // lblCosto
-            //
             lblCosto.BackColor = Color.FromArgb(13, 34, 65);
             lblCosto.Font = new Font("Bahnschrift Condensed", 15.75F);
             lblCosto.Location = new Point(190, 6);
@@ -95,9 +72,6 @@
             lblCosto.TabIndex = 1;
             lblCosto.Text = "Costo";
             lblCosto.TextAlign = ContentAlignment.MiddleCenter;
-            //
-            // lblEficiencia
-            //
             lblEficiencia.BackColor = Color.FromArgb(13, 34, 65);
             lblEficiencia.Font = new Font("Bahnschrift Condensed", 15.75F);
             lblEficiencia.Location = new Point(380, 6);
@@ -106,9 +80,6 @@
             lblEficiencia.TabIndex = 2;
             lblEficiencia.Text = "Eficiencia";
             lblEficiencia.TextAlign = ContentAlignment.MiddleCenter;
-            //
-            // lblAhorro
-            //
             lblAhorro.BackColor = Color.FromArgb(13, 34, 65);
             lblAhorro.Font = new Font("Bahnschrift Condensed", 15.75F);
             lblAhorro.Location = new Point(570, 6);
@@ -117,9 +88,6 @@
             lblAhorro.TabIndex = 3;
             lblAhorro.Text = "Ahorro";
             lblAhorro.TextAlign = ContentAlignment.MiddleCenter;
-            //
-            // panelTarjetas
-            //
             panelTarjetas.Controls.Add(lblConsumo);
             panelTarjetas.Controls.Add(lblCosto);
             panelTarjetas.Controls.Add(lblEficiencia);
@@ -128,18 +96,12 @@
             panelTarjetas.Name = "panelTarjetas";
             panelTarjetas.Size = new Size(767, 96);
             panelTarjetas.TabIndex = 2;
-            //
-            // lblPeriodo
-            //
             lblPeriodo.AutoSize = true;
             lblPeriodo.Location = new Point(16, 10);
             lblPeriodo.Name = "lblPeriodo";
             lblPeriodo.Size = new Size(150, 23);
             lblPeriodo.TabIndex = 0;
             lblPeriodo.Text = "Periodo";
-            //
-            // cmbPeriodo
-            //
             cmbPeriodo.BackColor = Color.FromArgb(3, 14, 32);
             cmbPeriodo.DisplayMember = "Texto";
             cmbPeriodo.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -151,18 +113,12 @@
             cmbPeriodo.TabIndex = 1;
             cmbPeriodo.ValueMember = "Valor";
             cmbPeriodo.SelectedIndexChanged += cmbPeriodo_SelectedIndexChanged;
-            //
-            // lblTarifa
-            //
             lblTarifa.AutoSize = true;
             lblTarifa.Location = new Point(16, 78);
             lblTarifa.Name = "lblTarifa";
             lblTarifa.Size = new Size(200, 23);
             lblTarifa.TabIndex = 2;
             lblTarifa.Text = "Tarifa del agua ($/m³)";
-            //
-            // nudTarifa
-            //
             nudTarifa.BackColor = Color.FromArgb(3, 14, 32);
             nudTarifa.BorderStyle = BorderStyle.FixedSingle;
             nudTarifa.ForeColor = Color.White;
@@ -175,18 +131,12 @@
             nudTarifa.TabIndex = 3;
             nudTarifa.ThousandsSeparator = true;
             nudTarifa.Value = new decimal(new int[] { 5000, 0, 0, 0 });
-            //
-            // lblLamina
-            //
             lblLamina.AutoSize = true;
             lblLamina.Location = new Point(16, 146);
             lblLamina.Name = "lblLamina";
             lblLamina.Size = new Size(210, 23);
             lblLamina.TabIndex = 4;
             lblLamina.Text = "Lámina tradicional (mm/día)";
-            //
-            // nudLamina
-            //
             nudLamina.BackColor = Color.FromArgb(3, 14, 32);
             nudLamina.BorderStyle = BorderStyle.FixedSingle;
             nudLamina.ForeColor = Color.White;
@@ -198,18 +148,12 @@
             nudLamina.Size = new Size(218, 30);
             nudLamina.TabIndex = 5;
             nudLamina.Value = new decimal(new int[] { 5, 0, 0, 0 });
-            //
-            // lblMeta
-            //
             lblMeta.AutoSize = true;
             lblMeta.Location = new Point(16, 214);
             lblMeta.Name = "lblMeta";
             lblMeta.Size = new Size(150, 23);
             lblMeta.TabIndex = 6;
             lblMeta.Text = "Meta de ahorro (%)";
-            //
-            // nudMeta
-            //
             nudMeta.BackColor = Color.FromArgb(3, 14, 32);
             nudMeta.BorderStyle = BorderStyle.FixedSingle;
             nudMeta.ForeColor = Color.White;
@@ -220,18 +164,12 @@
             nudMeta.Size = new Size(218, 30);
             nudMeta.TabIndex = 7;
             nudMeta.Value = new decimal(new int[] { 20, 0, 0, 0 });
-            //
-            // lblOrden
-            //
             lblOrden.AutoSize = true;
             lblOrden.Location = new Point(16, 282);
             lblOrden.Name = "lblOrden";
             lblOrden.Size = new Size(150, 23);
             lblOrden.TabIndex = 8;
             lblOrden.Text = "Ordenar zonas por";
-            //
-            // cmbOrden
-            //
             cmbOrden.BackColor = Color.FromArgb(3, 14, 32);
             cmbOrden.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbOrden.FlatStyle = FlatStyle.Flat;
@@ -240,9 +178,6 @@
             cmbOrden.Name = "cmbOrden";
             cmbOrden.Size = new Size(218, 31);
             cmbOrden.TabIndex = 9;
-            //
-            // chkDescendente
-            //
             chkDescendente.AutoSize = true;
             chkDescendente.Location = new Point(16, 348);
             chkDescendente.Name = "chkDescendente";
@@ -250,9 +185,6 @@
             chkDescendente.TabIndex = 10;
             chkDescendente.Text = "Descendente";
             chkDescendente.UseVisualStyleBackColor = true;
-            //
-            // btnActualizar
-            //
             btnActualizar.BackColor = Color.FromArgb(8, 86, 188);
             btnActualizar.FlatAppearance.BorderSize = 0;
             btnActualizar.FlatStyle = FlatStyle.Flat;
@@ -264,9 +196,6 @@
             btnActualizar.Text = "Actualizar";
             btnActualizar.UseVisualStyleBackColor = false;
             btnActualizar.Click += btnActualizar_Click;
-            //
-            // panelDatos
-            //
             panelDatos.AutoScroll = true;
             panelDatos.BackColor = Color.FromArgb(13, 34, 65);
             panelDatos.Controls.Add(lblPeriodo);
@@ -285,9 +214,6 @@
             panelDatos.Name = "panelDatos";
             panelDatos.Size = new Size(250, 628);
             panelDatos.TabIndex = 2;
-            //
-            // lblEstado
-            //
             lblEstado.Dock = DockStyle.Bottom;
             lblEstado.ForeColor = Color.FromArgb(174, 180, 194);
             lblEstado.Name = "lblEstado";
@@ -295,9 +221,6 @@
             lblEstado.TabIndex = 3;
             lblEstado.Text = "Listo";
             lblEstado.TextAlign = ContentAlignment.MiddleLeft;
-            //
-            // lblTitulo
-            //
             lblTitulo.Dock = DockStyle.Top;
             lblTitulo.Font = new Font("Bahnschrift Condensed", 22.25F);
             lblTitulo.Name = "lblTitulo";
@@ -305,9 +228,6 @@
             lblTitulo.TabIndex = 4;
             lblTitulo.Text = "Dashboard de consumo";
             lblTitulo.TextAlign = ContentAlignment.MiddleLeft;
-            //
-            // VistaTablero
-            //
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(3, 14, 32);

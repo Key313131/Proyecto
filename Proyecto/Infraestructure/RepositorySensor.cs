@@ -51,7 +51,6 @@ namespace Proyecto.Infraestructure
             base.Delete(id);
         }
 
-        // seria como la llave foranea del sensor debe apuntar a una zona que exista.
         private static void ValidarZona(Sensor sensor)
         {
             ZonaVerde? zona = RepositoryZona.GetInstance().GetById(sensor.ZonaId);
@@ -60,7 +59,6 @@ namespace Proyecto.Infraestructure
                 throw new DomainExceptions($"No existe la zona {sensor.ZonaId}.");
             }
 
-            // Un sensor desactivado se puede guardar aunque su zona ya no sirva.
             if (!sensor.Activo)
             {
                 return;
@@ -78,7 +76,6 @@ namespace Proyecto.Infraestructure
             }
         }
 
-        // Dos sensores activos de una zona deben estar separados al menos esta distancia.
         private const double DistanciaMinimaM = 1.0;
 
         private void ValidarPosicion(Sensor sensor)
@@ -100,7 +97,6 @@ namespace Proyecto.Infraestructure
             }
         }
 
-        // Teorema de Pitágoras: los dos catetos son las diferencias en X y en Y.
         private static double Distancia(Sensor a, Sensor b)
         {
             return Math.Sqrt(Math.Pow(a.x - b.x, 2) + Math.Pow(a.y - b.y, 2));

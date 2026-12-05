@@ -10,7 +10,6 @@ namespace Proyecto.Design
         private readonly ServicioZonas _zonas;
         private readonly ServicioSensores _sensores;
 
-        // evita que los eventos de los controles reaccionen a cambios hechos por código.
         private bool _cargando;
 
         public VistaZonas()
@@ -64,7 +63,6 @@ namespace Proyecto.Design
             }
         }
 
-        // Escribir un Id tiene el mismo efecto que elegir esa zona en el combo.
         private void nudId_ValueChanged(object sender, EventArgs e)
         {
             if (_cargando)
@@ -136,7 +134,6 @@ namespace Proyecto.Design
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // El cambio ya quedó en memoria: se muestra, aunque el archivo no se escribió.
                 CargarZonas(_zonas.Buscar(zona.Id));
                 lblEstado.Text = "Cambios sin guardar en el archivo";
                 UiHelper.Error($"No se pudo escribir el archivo. ¿Está abierto en Excel?\n\n{ex.Message}");

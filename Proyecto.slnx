@@ -1,4 +1,3 @@
-<Solution>
+﻿<Solution>
   <Project Path="Proyecto/Proyecto.csproj" />
-  <Project Path="Pruebas/Pruebas.csproj" />
 </Solution>

@@ -33,12 +33,10 @@ namespace Proyecto.Design
 
         private void Mostrar(long? zonaId, long? sensorId)
         {
-            //ternario con un patrón
             ZonaVerde? zona = zonaId is long id ? _zonas.Buscar(id) : null;
 
             List<Sensor> sensores = zona == null ? new List<Sensor>() : _sensores.DeZona(zona.Id).ToList();
 
-            //operador de fusión nula ??
             Sensor? sensor = sensores.FirstOrDefault(s => s.Id == sensorId) ?? sensores.FirstOrDefault();
 
             _cargando = true;
@@ -96,7 +94,6 @@ namespace Proyecto.Design
             }
         }
 
-        // escribir un id lleva a ese sensor, aunque este en otra zona
         private void nudId_ValueChanged(object sender, EventArgs e)
         {
             if (_cargando)
@@ -117,7 +114,6 @@ namespace Proyecto.Design
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            //conversión con as
 
             using FrmSensor formulario = new FrmSensor(cmbZona.SelectedValue as long?);
             formulario.ShowDialog(this);

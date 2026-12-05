@@ -5,13 +5,6 @@ using Proyecto.Servicios;
 
 namespace Proyecto.Design
 {
-    // Pantalla de consultas: filtra y ordena el historial de lecturas.
-    //
-    // Para el usuario siempre se ordena con MergeSort (estable y O(n log n) siempre), y
-    // solo si hace falta: si las lecturas ya están en el orden pedido no se ordena nada.
-    //
-    // El trabajo pesado lo hace el servicio en OTRO hilo (Task.Run); aquí solo se espera
-    // con await y se muestra el resultado.
     public partial class VistaConsultas : UserControl
     {
         private const long TodosLosSensores = 0;
@@ -20,8 +13,6 @@ namespace Proyecto.Design
         private readonly ServicioSensores _sensores;
         private readonly ServicioZonas _zonas;
 
-        // La tabla está en modo virtual: no guarda filas, le pide a CellValueNeeded el valor
-        // de cada celda visible. Así puede mostrar 100 000 lecturas sin crear 100 000 filas.
         private Lectura[] _resultado = Array.Empty<Lectura>();
 
         public VistaConsultas()
@@ -48,7 +39,6 @@ namespace Proyecto.Design
 
             cmbCriterio.DataSource = Enum.GetValues<CriterioOrden>();
 
-            // Por defecto, el último día simulado.
             DateTime hasta = _lecturas.UltimaFecha() ?? DateTime.Now;
             dtpHasta.Value = hasta;
             dtpDesde.Value = hasta.AddDays(-1);
@@ -63,7 +53,6 @@ namespace Proyecto.Design
             dtpHasta.Enabled = chkFechas.Checked;
         }
 
-        // "async void" solo se usa en eventos de controles: el botón no puede esperar a nadie.
         private async void btnConsultar_Click(object sender, EventArgs e)
         {
             if (chkFechas.Checked && dtpDesde.Value > dtpHasta.Value)
@@ -90,16 +79,13 @@ namespace Proyecto.Design
             await Ejecutar("Buscando...", () => _lecturas.BuscarPorIdAsync(id));
         }
 
-        // Pide el trabajo al servicio y, cuando termina, muestra el resultado.
         private async Task Ejecutar(string mensaje, Func<Task<ResultadoConsulta>> trabajo)
         {
             Ocupado(true, mensaje);
             try
             {
-                // El await espera sin bloquear; el código de abajo sigue en el hilo de la interfaz.
                 ResultadoConsulta r = await trabajo();
 
-                // Si mientras tanto el usuario cambió de pantalla, esta vista ya no existe.
                 if (IsDisposed)
                 {
                     return;
@@ -120,14 +106,13 @@ namespace Proyecto.Design
         private void Mostrar(ResultadoConsulta r)
         {
             _resultado = r.Lecturas;
-            dgvResultados.RowCount = 0;             // borra lo anterior
+            dgvResultados.RowCount = 0;
             dgvResultados.RowCount = _resultado.Length;
             dgvResultados.Invalidate();
 
             Ocupado(false, $"{_resultado.Length:N0} lecturas ({r.Milisegundos:0.#} ms)");
         }
 
-        // Mientras se trabaja se apagan los botones para no lanzar dos consultas a la vez.
         private void Ocupado(bool ocupado, string mensaje)
         {
             btnConsultar.Enabled = !ocupado;
@@ -141,7 +126,6 @@ namespace Proyecto.Design
             }
         }
 
-        // La tabla pide el valor de una celda que va a pintar.
         private void dgvResultados_CellValueNeeded(object sender, DataGridViewCellValueEventArgs e)
         {
             if (e.RowIndex < 0 || e.RowIndex >= _resultado.Length)

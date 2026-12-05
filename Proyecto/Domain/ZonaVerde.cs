@@ -9,7 +9,7 @@ namespace Proyecto.Domain
         private string _nombre = "Sin nombre";
         private double _anchoM = 1;
         private double _largoM = 1;
-        private double _kc = 1.0; // coeficiente de cultivo 
+        private double _kc = 1.0;
         private double _humedadMinima = 30;
         private double _profundidadRaizM = 0.3;
 
@@ -69,14 +69,9 @@ namespace Proyecto.Domain
             }
         }
 
-        // El área se calcula: así nunca puede contradecir al ancho y al largo.
         public double AreaM2 => AnchoM * LargoM;
 
-        // Una zona no se borra, se desactiva: su Id nunca se vuelve a usar.
         public bool Activo { get; set; } = true;
-
-        // Coeficiente de cultivo (Kc, metodología FAO-56). Indica cuánta agua necesita
-        // la planta comparada con un césped de referencia. Valores típicos: 0.3 a 1.2.
 
         public double Kc
         {
@@ -94,7 +89,6 @@ namespace Proyecto.Domain
             }
         }
 
-        // % de humedad del suelo por debajo del cual se debe regar
         public double HumedadMinima
         {
             get 
@@ -112,7 +106,6 @@ namespace Proyecto.Domain
             }
         }
 
-        // en metros
         public double ProfundidadRaizM
         {
             get 
@@ -159,14 +152,12 @@ namespace Proyecto.Domain
             };
         }
 
-        // Devuelve una copia: si el repositorio rechaza el cambio, la original queda intacta.
         public ZonaVerde ConEstado(bool activo)
         {
             return Create(Id, Nombre, Vegetacion, AnchoM, LargoM, Kc,
                           HumedadMinima, ProfundidadRaizM, activo);
         }
 
-        // Formato: Id;Nombre;Vegetacion;AnchoM;LargoM;Kc;HumedadMinima;ProfundidadRaizM;Activo
         private const int Campos = 9;
 
         public static string Serialize(ZonaVerde z)

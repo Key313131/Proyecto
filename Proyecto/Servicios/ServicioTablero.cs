@@ -13,7 +13,6 @@ namespace Proyecto.Servicios
         Todo
     }
 
-    // Junta las lecturas de caudal de cada zona y se las pasa al cálculo del tablero.
     internal class ServicioTablero
     {
         private readonly RepositoryZona _zonas;
@@ -42,7 +41,6 @@ namespace Proyecto.Servicios
             };
         }
 
-        // Rango de fechas del periodo, contado hacia atrás desde la última lectura.
         public (DateTime desde, DateTime hasta) Rango(PeriodoTablero periodo)
         {
             DateTime hasta = _lecturas.UltimaFecha() ?? DateTime.Now;
@@ -53,8 +51,6 @@ namespace Proyecto.Servicios
                 PeriodoTablero.UltimaSemana => hasta.AddDays(-7),
                 _ => primera
             };
-            // Si el historial es más corto que el periodo, se empieza en la primera lectura:
-            // así el riego tradicional no se cuenta por días en los que no hubo datos.
             return (desde < primera ? primera : desde, hasta);
         }
 
@@ -75,8 +71,6 @@ namespace Proyecto.Servicios
             return CalculoTablero.Calcular(Entradas(desde, hasta), p);
         }
 
-        // Para cada zona activa: las lecturas de cada medidor de caudal dentro del periodo.
-        // Se usan todos sus medidores (aunque hoy estén inactivos): su historial sigue valiendo.
         private Lista<EntradaConsumo> Entradas(DateTime desde, DateTime hasta)
         {
             Lista<EntradaConsumo> entradas = new Lista<EntradaConsumo>();
@@ -92,7 +86,6 @@ namespace Proyecto.Servicios
                     {
                         Ordenamiento.MergeSort(lecturas, ConsultaLecturas.PorFecha);
                     }
-                    // Aunque no tenga lecturas en el periodo, la zona SÍ tiene medidor (consumo 0).
                     medidores.Add(lecturas);
                 }
                 entradas.Add(new EntradaConsumo { Zona = zona, Medidores = medidores.ToArray() });

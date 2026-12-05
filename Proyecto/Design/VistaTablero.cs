@@ -3,8 +3,6 @@ using Proyecto.Servicios;
 
 namespace Proyecto.Design
 {
-    // Dashboard: cuánta agua se gastó de verdad, cuánto costó, qué tan eficiente fue
-    // (L/m²) y cuánto se ahorró frente a regar siempre lo mismo (riego tradicional).
     public partial class VistaTablero : UserControl
     {
         private readonly ServicioTablero _tablero;
@@ -32,7 +30,6 @@ namespace Proyecto.Design
                 .ToList();
             cmbOrden.DataSource = Enum.GetValues<CriterioTablero>();
 
-            // Una semana es más representativa que un día: un riego dura varias horas.
             cmbPeriodo.SelectedValue = PeriodoTablero.UltimaSemana;
             _cargando = false;
 
