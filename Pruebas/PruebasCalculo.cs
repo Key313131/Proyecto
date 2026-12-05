@@ -12,6 +12,17 @@ namespace Proyecto.Pruebas
         {
             PruebaFlujo(revisar);
             PruebaLagrange(revisar);
+            PruebaCsvZona(revisar);
+        }
+
+        // La zona se guarda en el CSV (sin X/Y) y se lee igual.
+        private static void PruebaCsvZona(Action<bool, string> revisar)
+        {
+            ZonaVerde zona = ZonaVerde.Create(1, "Prado central", TipoVegetacion.Cesped, 40, 25, 1, 30, 0.3);
+            string linea = ZonaVerde.Serialize(zona);
+            ZonaVerde leida = ZonaVerde.Deserialize(linea);
+            revisar(linea.Split(';').Length == 9 && leida.AreaM2 == 1000 && leida.Kc == 1,
+                "La zona se guarda sin X/Y y se lee igual");
         }
 
         // ---------------- Integral de flujo ----------------
@@ -107,7 +118,7 @@ namespace Proyecto.Pruebas
 
         private static ZonaReparto Zona(long id, string nombre, double ancho, double largo, double kc, double necesidad, double minimo)
         {
-            ZonaVerde zona = ZonaVerde.Create(id, nombre, TipoVegetacion.Cesped, ancho, largo, 0, 0, kc, 30, 0.3);
+            ZonaVerde zona = ZonaVerde.Create(id, nombre, TipoVegetacion.Cesped, ancho, largo, kc, 30, 0.3);
             return new ZonaReparto(zona, 35, necesidad, minimo);
         }
     }

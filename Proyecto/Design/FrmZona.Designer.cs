@@ -39,10 +39,6 @@
             nudAncho = new NumericUpDown();
             label5 = new Label();
             nudLargo = new NumericUpDown();
-            label6 = new Label();
-            nudX = new NumericUpDown();
-            label7 = new Label();
-            nudY = new NumericUpDown();
             label8 = new Label();
             nudKc = new NumericUpDown();
             label9 = new Label();
@@ -55,8 +51,6 @@
             errorProvider1 = new ErrorProvider(components);
             ((System.ComponentModel.ISupportInitialize)nudAncho).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudLargo).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudX).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)nudY).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudKc).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudHumedad).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudRaiz).BeginInit();
@@ -171,55 +165,11 @@
             nudLargo.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             nudLargo.Minimum = new decimal(new int[] { 1, 0, 0, 131072 });
             nudLargo.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(20, 241);
-            label6.Name = "label6";
-            label6.Size = new Size(50, 23);
-            label6.TabIndex = 35;
-            label6.Text = "X (m)";
-            // 
-            // nudX
-            // 
-            nudX.BackColor = Color.FromArgb(3, 14, 32);
-            nudX.BorderStyle = BorderStyle.FixedSingle;
-            nudX.ForeColor = Color.White;
-            nudX.Location = new Point(170, 238);
-            nudX.Name = "nudX";
-            nudX.Size = new Size(200, 30);
-            nudX.TabIndex = 5;
-            nudX.DecimalPlaces = 2;
-            nudX.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            nudX.Minimum = new decimal(new int[] { 1000000, 0, 0, int.MinValue });
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(20, 285);
-            label7.Name = "label7";
-            label7.Size = new Size(50, 23);
-            label7.TabIndex = 36;
-            label7.Text = "Y (m)";
-            // 
-            // nudY
-            // 
-            nudY.BackColor = Color.FromArgb(3, 14, 32);
-            nudY.BorderStyle = BorderStyle.FixedSingle;
-            nudY.ForeColor = Color.White;
-            nudY.Location = new Point(170, 282);
-            nudY.Name = "nudY";
-            nudY.Size = new Size(200, 30);
-            nudY.TabIndex = 6;
-            nudY.DecimalPlaces = 2;
-            nudY.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-            nudY.Minimum = new decimal(new int[] { 1000000, 0, 0, int.MinValue });
-            // 
+            //
             // label8
-            // 
+            //
             label8.AutoSize = true;
-            label8.Location = new Point(20, 329);
+            label8.Location = new Point(20, 241);
             label8.Name = "label8";
             label8.Size = new Size(99, 23);
             label8.TabIndex = 37;
@@ -230,10 +180,10 @@
             nudKc.BackColor = Color.FromArgb(3, 14, 32);
             nudKc.BorderStyle = BorderStyle.FixedSingle;
             nudKc.ForeColor = Color.White;
-            nudKc.Location = new Point(170, 326);
+            nudKc.Location = new Point(170, 238);
             nudKc.Name = "nudKc";
             nudKc.Size = new Size(200, 30);
-            nudKc.TabIndex = 7;
+            nudKc.TabIndex = 5;
             nudKc.DecimalPlaces = 2;
             nudKc.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
             nudKc.Maximum = new decimal(new int[] { 15, 0, 0, 65536 });
@@ -243,7 +193,7 @@
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(20, 373);
+            label9.Location = new Point(20, 285);
             label9.Name = "label9";
             label9.Size = new Size(109, 23);
             label9.TabIndex = 38;
@@ -254,16 +204,16 @@
             nudHumedad.BackColor = Color.FromArgb(3, 14, 32);
             nudHumedad.BorderStyle = BorderStyle.FixedSingle;
             nudHumedad.ForeColor = Color.White;
-            nudHumedad.Location = new Point(170, 370);
+            nudHumedad.Location = new Point(170, 282);
             nudHumedad.Name = "nudHumedad";
             nudHumedad.Size = new Size(200, 30);
-            nudHumedad.TabIndex = 8;
+            nudHumedad.TabIndex = 6;
             nudHumedad.DecimalPlaces = 2;
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Location = new Point(20, 417);
+            label10.Location = new Point(20, 329);
             label10.Name = "label10";
             label10.Size = new Size(106, 23);
             label10.TabIndex = 39;
@@ -274,10 +224,10 @@
             nudRaiz.BackColor = Color.FromArgb(3, 14, 32);
             nudRaiz.BorderStyle = BorderStyle.FixedSingle;
             nudRaiz.ForeColor = Color.White;
-            nudRaiz.Location = new Point(170, 414);
+            nudRaiz.Location = new Point(170, 326);
             nudRaiz.Name = "nudRaiz";
             nudRaiz.Size = new Size(200, 30);
-            nudRaiz.TabIndex = 9;
+            nudRaiz.TabIndex = 7;
             nudRaiz.DecimalPlaces = 2;
             nudRaiz.Increment = new decimal(new int[] { 5, 0, 0, 131072 });
             nudRaiz.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
@@ -287,10 +237,10 @@
             // chkActivo
             // 
             chkActivo.AutoSize = true;
-            chkActivo.Location = new Point(170, 458);
+            chkActivo.Location = new Point(170, 370);
             chkActivo.Name = "chkActivo";
             chkActivo.Size = new Size(70, 27);
-            chkActivo.TabIndex = 10;
+            chkActivo.TabIndex = 8;
             chkActivo.Text = "Activo";
             chkActivo.UseVisualStyleBackColor = false;
             // 
@@ -300,7 +250,7 @@
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
             btnGuardar.ForeColor = Color.FromArgb(3, 14, 32);
-            btnGuardar.Location = new Point(275, 502);
+            btnGuardar.Location = new Point(275, 414);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(95, 44);
             btnGuardar.TabIndex = 20;
@@ -315,7 +265,7 @@
             btnCancelar.FlatAppearance.BorderSize = 0;
             btnCancelar.FlatStyle = FlatStyle.Flat;
             btnCancelar.ForeColor = Color.FromArgb(254, 255, 255);
-            btnCancelar.Location = new Point(170, 502);
+            btnCancelar.Location = new Point(170, 414);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(95, 44);
             btnCancelar.TabIndex = 21;
@@ -342,10 +292,6 @@
             Controls.Add(nudAncho);
             Controls.Add(label5);
             Controls.Add(nudLargo);
-            Controls.Add(label6);
-            Controls.Add(nudX);
-            Controls.Add(label7);
-            Controls.Add(nudY);
             Controls.Add(label8);
             Controls.Add(nudKc);
             Controls.Add(label9);
@@ -358,7 +304,7 @@
             Font = new Font("Bahnschrift Condensed", 14.25F);
             ForeColor = Color.FromArgb(254, 255, 255);
             Name = "FrmZona";
-            ClientSize = new Size(400, 560);
+            ClientSize = new Size(400, 472);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -368,8 +314,6 @@
             Load += FrmZona_Load;
             ((System.ComponentModel.ISupportInitialize)nudAncho).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudLargo).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudX).EndInit();
-            ((System.ComponentModel.ISupportInitialize)nudY).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudKc).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudHumedad).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudRaiz).EndInit();
@@ -390,10 +334,6 @@
         private NumericUpDown nudAncho;
         private Label label5;
         private NumericUpDown nudLargo;
-        private Label label6;
-        private NumericUpDown nudX;
-        private Label label7;
-        private NumericUpDown nudY;
         private Label label8;
         private NumericUpDown nudKc;
         private Label label9;

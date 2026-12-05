@@ -15,7 +15,7 @@ namespace Proyecto.Design
         {
             InitializeComponent();
             _usuarios = new ServicioUsuarios();
-            lblAyuda.Text = $"La contraseña debe tener al menos {Usuario.LargoMinimoContrasena} caracteres.";
+            lblAyuda.Text = $"Usuario y contraseña: al menos {Usuario.LargoMinimo} caracteres.";
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)

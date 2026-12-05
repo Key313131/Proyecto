@@ -107,7 +107,7 @@ namespace Proyecto.Design
             lblAyuda.Name = "lblAyuda";
             lblAyuda.Size = new Size(358, 22);
             lblAyuda.TabIndex = 13;
-            lblAyuda.Text = "La contraseña debe tener al menos 6 caracteres.";
+            lblAyuda.Text = "Usuario y contraseña: al menos 8 caracteres.";
             //
             // btnGuardar
             //

@@ -38,8 +38,6 @@ namespace Proyecto.Design
             cmbVegetacion.SelectedItem = _datos.Vegetacion;
             UiHelper.Poner(nudAncho, _datos.AnchoM);
             UiHelper.Poner(nudLargo, _datos.LargoM);
-            UiHelper.Poner(nudX, _datos.X);
-            UiHelper.Poner(nudY, _datos.Y);
             UiHelper.Poner(nudKc, _datos.Kc);
             UiHelper.Poner(nudHumedad, _datos.HumedadMinima);
             UiHelper.Poner(nudRaiz, _datos.ProfundidadRaizM);
@@ -58,8 +56,6 @@ namespace Proyecto.Design
                     (TipoVegetacion)cmbVegetacion.SelectedItem!,
                     (double)nudAncho.Value,
                     (double)nudLargo.Value,
-                    (double)nudX.Value,
-                    (double)nudY.Value,
                     (double)nudKc.Value,
                     (double)nudHumedad.Value,
                     (double)nudRaiz.Value,

@@ -9,7 +9,9 @@ namespace Proyecto.Domain
     // La contraseña no se guarda: solo su hash y su sal (ver Tools/Contrasenas).
     internal class Usuario : EntidadBase, IFactory<Usuario>, ISerialize<Usuario>
     {
-        public const int LargoMinimoContrasena = 6;
+        // Largo mínimo del usuario y de la contraseña, para el administrador y para los demás.
+        public const int LargoMinimo = 8;
+        public const int LargoMaximoNombre = 30;
 
         private string _nombre = "";
 
@@ -19,9 +21,9 @@ namespace Proyecto.Domain
             set
             {
                 string nombre = (value ?? "").Trim();
-                if (nombre.Length < 3 || nombre.Length > 30)
+                if (nombre.Length < LargoMinimo || nombre.Length > LargoMaximoNombre)
                 {
-                    throw new DomainExceptions("El usuario debe tener entre 3 y 30 caracteres.");
+                    throw new DomainExceptions($"El usuario debe tener entre {LargoMinimo} y {LargoMaximoNombre} caracteres.");
                 }
                 // Solo letras, números, punto, guion y guion bajo. Así nunca lleva el ";" del CSV.
                 if (!nombre.All(c => char.IsLetterOrDigit(c) || c is '.' or '-' or '_'))
@@ -49,11 +51,12 @@ namespace Proyecto.Domain
         }
 
         // Crea un usuario nuevo a partir de la contraseña escrita.
+        // El largo del nombre lo revisa el setter de Nombre.
         public static Usuario Nuevo(long id, string nombre, string contrasena, bool esAdmin)
         {
-            if (string.IsNullOrEmpty(contrasena) || contrasena.Length < LargoMinimoContrasena)
+            if (string.IsNullOrEmpty(contrasena) || contrasena.Length < LargoMinimo)
             {
-                throw new DomainExceptions($"La contraseña debe tener al menos {LargoMinimoContrasena} caracteres.");
+                throw new DomainExceptions($"La contraseña debe tener al menos {LargoMinimo} caracteres.");
             }
 
             (byte[] hash, byte[] sal) = Contrasenas.Crear(contrasena);

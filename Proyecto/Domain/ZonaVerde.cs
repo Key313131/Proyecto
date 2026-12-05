@@ -75,10 +75,6 @@ namespace Proyecto.Domain
         // Una zona no se borra, se desactiva: su Id nunca se vuelve a usar.
         public bool Activo { get; set; } = true;
 
-        // coordenadas en metros 
-        public double X { get; set; }
-        public double Y { get; set; }
-
         // Coeficiente de cultivo (Kc, metodología FAO-56). Indica cuánta agua necesita
         // la planta comparada con un césped de referencia. Valores típicos: 0.3 a 1.2.
 
@@ -146,7 +142,7 @@ namespace Proyecto.Domain
         }
 
         public static ZonaVerde Create(long id, string nombre, TipoVegetacion vegetacion, double anchoM, double largoM,
-                                      double x, double y, double kc, double humedadMinima, double profundidadRaizM,
+                                      double kc, double humedadMinima, double profundidadRaizM,
                                       bool activo = true)
         {
             return new ZonaVerde
@@ -156,8 +152,6 @@ namespace Proyecto.Domain
                 Vegetacion = vegetacion,
                 AnchoM = anchoM,
                 LargoM = largoM,
-                X = x,
-                Y = y,
                 Kc = kc,
                 HumedadMinima = humedadMinima,
                 ProfundidadRaizM = profundidadRaizM,
@@ -168,16 +162,16 @@ namespace Proyecto.Domain
         // Devuelve una copia: si el repositorio rechaza el cambio, la original queda intacta.
         public ZonaVerde ConEstado(bool activo)
         {
-            return Create(Id, Nombre, Vegetacion, AnchoM, LargoM, X, Y, Kc,
+            return Create(Id, Nombre, Vegetacion, AnchoM, LargoM, Kc,
                           HumedadMinima, ProfundidadRaizM, activo);
         }
 
-        // Formato: Id;Nombre;Vegetacion;AnchoM;LargoM;X;Y;Kc;HumedadMinima;ProfundidadRaizM;Activo
-        private const int Campos = 11;
+        // Formato: Id;Nombre;Vegetacion;AnchoM;LargoM;Kc;HumedadMinima;ProfundidadRaizM;Activo
+        private const int Campos = 9;
 
         public static string Serialize(ZonaVerde z)
         {
-            return Csv.Unir(z.Id, z.Nombre, z.Vegetacion, z.AnchoM, z.LargoM, z.X, z.Y,
+            return Csv.Unir(z.Id, z.Nombre, z.Vegetacion, z.AnchoM, z.LargoM,
                             z.Kc, z.HumedadMinima, z.ProfundidadRaizM, z.Activo);
         }
 
@@ -186,17 +180,15 @@ namespace Proyecto.Domain
             string[] campos = Csv.Partir(textCsv, Campos);
             try
             {
-                return Create( Csv.Long(campos[0]), 
-                                 campos[1], 
+                return Create( Csv.Long(campos[0]),
+                                 campos[1],
                              Csv.Enum<TipoVegetacion>(campos[2]),
-                             Csv.Double(campos[3]), 
-                             Csv.Double(campos[4]), 
+                             Csv.Double(campos[3]),
+                             Csv.Double(campos[4]),
                              Csv.Double(campos[5]),
-                             Csv.Double(campos[6]), 
-                             Csv.Double(campos[7]), 
-                             Csv.Double(campos[8]),
-                             Csv.Double(campos[9]),
-                             Csv.Bool(campos[10]) );
+                             Csv.Double(campos[6]),
+                             Csv.Double(campos[7]),
+                             Csv.Bool(campos[8]) );
             }
             catch (Exception ex) when (ex is FormatException or OverflowException or ArgumentException or DomainExceptions)
             {
